@@ -22,17 +22,26 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { ApiResponse } from '@/types'
-import type { ArtistSiteRecord, ArtistTemplateName } from '@/types/artist'
+import type { ArtistSiteRecord } from '@/types/artist'
 import { BrandLogo } from '@/components/brand-logo'
 import { ArtistSiteFrame } from '@/components/artist-editor/artist-site-frame'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Separator } from '@/components/ui/separator'
 import { fileToDataUri, formatBytes } from '@/lib/artist/image-intake'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { useArtistEditorStore } from '@/lib/stores/artist-editor-store'
 import { useArtistSiteActions } from '@/lib/hooks/use-artist-site-actions'
 import { MAX_ARTWORK_COUNT, MAX_MEDIA_PER_ARTWORK } from '@/lib/validators/artist-schema'
+import { isArtistTemplateName, ARTIST_TEMPLATES } from '@/lib/artist/artist-templates'
 import { cn } from '@/lib/utils'
 
 function EditorSkeleton() {
@@ -52,28 +61,11 @@ function ArtistEditorInner() {
   useEffect(() => {
     const id = params.get('id')
     const templateParam = params.get('template')
-    const validTemplates: ArtistTemplateName[] = [
-      'gallery',
-      'exhibition',
-      'contact',
-      'index',
-      'studio',
-      'scroll',
-      'poster',
-    ]
     const previewName = params.get('name') ?? ''
     const previewTitle = params.get('title') ?? ''
     const previewLocation = params.get('location') ?? ''
-    if (templateParam && validTemplates.includes(templateParam as ArtistTemplateName)) {
-      setTemplate(templateParam as ArtistTemplateName)
-      // 与首页试玩/版式展区同源初始化：看到什么就编辑什么
-      useArtistEditorStore.getState().usePreviewData({
-        name: previewName,
-        title: previewTitle,
-        location: previewLocation,
-      })
-    }
     if (id) {
+      // 加载已有站点：跳过一切示例初始化，避免预览数据覆盖用户作品
       fetch(`/api/artist/sites/${id}`)
         .then((response) => response.json() as Promise<ApiResponse<ArtistSiteRecord>>)
         .then((json) => {
@@ -82,6 +74,17 @@ function ArtistEditorInner() {
         })
         .catch(() => toast.error('读取作品站点失败'))
         .finally(() => setReady(true))
+      return
+    }
+    if (templateParam && isArtistTemplateName(templateParam)) {
+      // 从首页试衣间/版式展区进入：视为新建草稿，清空 siteId 防止覆盖旧站点
+      useArtistEditorStore.getState().startArtistSite({
+        template: templateParam,
+        name: previewName,
+        title: previewTitle,
+        location: previewLocation,
+      })
+      setReady(true)
       return
     }
     if (params.get('new') === '1') {
@@ -96,7 +99,7 @@ function ArtistEditorInner() {
           /* 使用示例称呼 */
         }
       }
-      useArtistEditorStore.getState().newArtistSite(name)
+      useArtistEditorStore.getState().startArtistSite({ template: 'gallery', name })
     }
     setReady(true)
     // URL 只在挂载时初始化一次，避免覆盖用户编辑
@@ -107,29 +110,42 @@ function ArtistEditorInner() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-background lg:h-[100dvh]">
-      <header className="flex min-h-16 flex-wrap items-center gap-3 border-b px-4 py-2">
-        <Link href="/" aria-label="返回展厅">
+      <header className="z-30 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur">
+        <Link href="/" aria-label="返回展厅" className="shrink-0">
           <BrandLogo withText={false} />
         </Link>
+        <Separator orientation="vertical" className="hidden h-6 sm:block" />
         <Input
           aria-label="作品集站点名称"
           value={siteName}
           onChange={(event) => useArtistEditorStore.getState().setSiteName(event.target.value)}
-          className="h-8 w-44 border-transparent bg-transparent font-medium sm:w-56"
+          className="h-8 w-40 border-transparent bg-transparent px-2 font-medium hover:border-input focus:bg-muted sm:w-52"
         />
         <span className="hidden text-xs text-muted-foreground md:inline">
           {dirty ? '有未保存修改' : '草稿已同步'}
         </span>
-        <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline" size="sm" asChild>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Select value={template} onValueChange={(v) => setTemplate(v as typeof template)}>
+            <SelectTrigger className="h-8 w-40" aria-label="选择版式">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {ARTIST_TEMPLATES.map((item) => (
+                <SelectItem key={item.name} value={item.name}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button variant="outline" size="sm" className="h-8" asChild>
             <Link href="/artist-preview" target="_blank">
               <Eye /> <span className="hidden sm:inline">全屏预览</span>
             </Link>
           </Button>
-          <Button variant="outline" size="sm" onClick={() => void exportHtml()}>
+          <Button variant="outline" size="sm" className="h-8" onClick={() => void exportHtml()}>
             <Download /> <span className="hidden sm:inline">导出</span>
           </Button>
-          <Button size="sm" disabled={saving} onClick={() => void saveSite()}>
+          <Button size="sm" className="h-8" disabled={saving} onClick={() => void saveSite()}>
             {saving ? <Loader2 className="animate-spin" /> : <Save />} 保存
           </Button>
         </div>
@@ -190,99 +206,26 @@ function ArtistEditorInner() {
           )}
           {tab === 'theme' && (
             <div>
-              <Label>版式</Label>
+              <p className="text-xs leading-6 text-muted-foreground">
+                顶栏可直接切换 13 套版式，预览即时刷新；此处保留常用入口。
+              </p>
               <div className="mb-5 mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                <button
-                  type="button"
-                  onClick={() => setTemplate('gallery')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'gallery'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">画廊</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">竖排画册，一次看很多</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('exhibition')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'exhibition'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">展览</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">横向动线，一面墙一件</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('contact')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'contact'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">印样</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">密排小图，摄影师选片</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('index')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'index'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">索引</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">藏品目录，清单先行</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('studio')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'studio'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">工作室</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">墙面卡片 + 作品流</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('scroll')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'scroll'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">长卷</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">竖向叙事，年份刻度</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTemplate('poster')}
-                  className={cn(
-                    'rounded-lg border p-2.5 text-left transition-colors',
-                    template === 'poster'
-                      ? 'border-foreground bg-muted/60'
-                      : 'border-border text-muted-foreground hover:border-foreground/40'
-                  )}
-                >
-                  <span className="block text-sm font-medium">海报墙</span>
-                  <span className="mt-0.5 block text-[11px] leading-5">块面强，街头气质</span>
-                </button>
+                {ARTIST_TEMPLATES.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => setTemplate(item.name)}
+                    className={cn(
+                      'rounded-lg border p-2.5 text-left transition-colors',
+                      template === item.name
+                        ? 'border-foreground bg-muted/60'
+                        : 'border-border text-muted-foreground hover:border-foreground/40'
+                    )}
+                  >
+                    <span className="block text-sm font-medium">{item.label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-5">{item.note}</span>
+                  </button>
+                ))}
               </div>
               <Label htmlFor="artist-color">强调色</Label>
               <div className="mt-2 flex items-center gap-3">

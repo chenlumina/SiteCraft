@@ -5,7 +5,19 @@
 import type { SiteStatus, SiteTheme, SocialLinks } from './index'
 
 export type ArtistTemplateName =
-  'gallery' | 'exhibition' | 'contact' | 'index' | 'studio' | 'scroll' | 'poster'
+  | 'gallery'
+  | 'exhibition'
+  | 'contact'
+  | 'index'
+  | 'studio'
+  | 'scroll'
+  | 'poster'
+  | 'album'
+  | 'darkroom'
+  | 'atelier'
+  | 'vitrine'
+  | 'card'
+  | 'rubbing'
 /* 媒体只支持图片：音视频已在产品层放弃（导出单文件无法容纳，外链又会破坏零依赖契约） */
 
 export interface MediaItem {

@@ -61,6 +61,16 @@ const artistPoster = generateArtistSiteHTML(createGallerySampleData(), 'poster')
 writeFileSync(path.join(outDir, 'artist-poster.html'), artistPoster, 'utf-8')
 process.stdout.write(`snapshot: artist-poster.html (${artistPoster.length} chars)\n`)
 
+const artistAlbum = generateArtistSiteHTML(createGallerySampleData(), 'album')
+writeFileSync(path.join(outDir, 'artist-album.html'), artistAlbum, 'utf-8')
+process.stdout.write(`snapshot: artist-album.html (${artistAlbum.length} chars)\n`)
+
+for (const tpl of ['darkroom', 'atelier', 'vitrine', 'card', 'rubbing']) {
+  const html = generateArtistSiteHTML(createGallerySampleData(), tpl)
+  writeFileSync(path.join(outDir, `artist-${tpl}.html`), html, 'utf-8')
+  process.stdout.write(`snapshot: artist-${tpl}.html (${html.length} chars)\n`)
+}
+
 const exhibitionHtml = generateArtistSiteHTML(createGallerySampleData(), 'exhibition')
 writeFileSync(path.join(outDir, 'artist-exhibition.html'), exhibitionHtml, 'utf-8')
 process.stdout.write(`snapshot: artist-exhibition.html (${exhibitionHtml.length} chars)\n`)

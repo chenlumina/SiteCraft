@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic'
 import { ArrowRight, Monitor, Smartphone } from 'lucide-react'
 import type { ArtistSiteData, ArtistTemplateName } from '@/types/artist'
 import { buildArtistPreviewData } from '@/lib/artist/preview-data'
+import { ARTIST_TEMPLATES } from '@/lib/artist/artist-templates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -30,15 +31,11 @@ const ArtistSiteFrame = dynamic(
   }
 )
 
-const TEMPLATES: Array<{ id: ArtistTemplateName; label: string; note: string }> = [
-  { id: 'gallery', label: '画廊', note: '竖排画册' },
-  { id: 'exhibition', label: '展览', note: '横向动线' },
-  { id: 'contact', label: '印样', note: '密排选片' },
-  { id: 'index', label: '索引', note: '藏品目录' },
-  { id: 'studio', label: '工作室', note: '墙卡 + 作品流' },
-  { id: 'scroll', label: '长卷', note: '竖向叙事' },
-  { id: 'poster', label: '海报墙', note: '块面强' },
-]
+const TEMPLATES = ARTIST_TEMPLATES.map((item) => ({
+  id: item.name,
+  label: item.label,
+  note: item.note,
+}))
 
 const DESKTOP_W = 1280
 const DESKTOP_H = 820

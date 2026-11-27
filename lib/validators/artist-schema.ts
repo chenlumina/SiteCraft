@@ -4,6 +4,7 @@
  */
 import { z } from 'zod'
 import { siteDataSchema } from './site-schema'
+import { artistTemplateNameSchema } from '@/lib/artist/artist-templates'
 
 /** data URI 会随图片变大：上限按 8MB 图片的 base64 长度留足（约 11MB 字符） */
 export const MAX_MEDIA_URL_LENGTH = 12_000_000
@@ -106,7 +107,7 @@ export const artistSiteDataSchema = siteDataSchema
 export const artistSaveSiteSchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().trim().min(1, '站点名称不能为空').max(60, '站点名称最多 60 字'),
-  template: z.enum(['gallery', 'exhibition']),
+  template: artistTemplateNameSchema,
   content: artistSiteDataSchema,
   status: z.enum(['draft', 'published']).optional(),
 })

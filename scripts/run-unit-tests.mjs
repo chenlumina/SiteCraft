@@ -46,6 +46,7 @@ const result = spawnSync(
     'tests/artist-image-intake.test.ts',
     'tests/artist-series.test.ts',
     'tests/artist-preview-data.test.ts',
+    'tests/artist-editor-init.test.ts',
   ],
   { stdio: 'inherit', cwd: root, env: testEnv }
 )

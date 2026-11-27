@@ -3,17 +3,10 @@ import type { Site } from '@prisma/client'
 import type { ArtistSiteData, ArtistSiteRecord, ArtistTemplateName } from '@/types/artist'
 import type { SiteStatus } from '@/types'
 import { prisma } from '@/lib/prisma'
+import { ARTIST_TEMPLATE_NAMES, isArtistTemplateName } from '@/lib/artist/artist-templates'
 
 /** 艺术方向当前的版式集合：两套共用同一份内容契约，列表查询按这个集合过滤 */
-export const ARTIST_TEMPLATES: ArtistTemplateName[] = [
-  'gallery',
-  'exhibition',
-  'contact',
-  'index',
-  'studio',
-  'scroll',
-  'poster',
-]
+export const ARTIST_TEMPLATES = ARTIST_TEMPLATE_NAMES
 
 export interface SaveArtistSiteInput {
   id?: string
@@ -34,7 +27,7 @@ export function artistSiteToRecord(site: Site): ArtistSiteRecord {
   return {
     id: site.id,
     name: site.name,
-    template: (ARTIST_TEMPLATES.includes(site.template as ArtistTemplateName)
+    template: (isArtistTemplateName(site.template)
       ? site.template
       : 'gallery') as ArtistTemplateName,
     status: site.status === 'published' ? 'published' : 'draft',

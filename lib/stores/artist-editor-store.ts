@@ -28,6 +28,13 @@ interface ArtistEditorState {
   dirty: boolean
   saving: boolean
   newArtistSite: (name?: string) => void
+  /** 统一入口：新建草稿（清空 siteId）或带模板/预览数据初始化，防止覆盖旧站点 */
+  startArtistSite: (options: {
+    template?: ArtistTemplateName
+    name?: string
+    title?: string
+    location?: string
+  }) => void
   /** 以首页预览的同一份数据初始化（名字/方向/城市） */
   usePreviewData: (overrides: { name?: string; title?: string; location?: string }) => void
   loadArtistSite: (record: ArtistSiteRecord) => void
@@ -65,15 +72,25 @@ export const useArtistEditorStore = create<ArtistEditorState>()(
           data: buildArtistPreviewData(overrides),
           dirty: false,
         }),
-      newArtistSite: (name) =>
+      /** 统一初始化入口：任何"新建"意图都先清空 siteId，杜绝预览数据覆盖已保存站点 */
+      startArtistSite: ({ template = 'gallery', name, title, location }) =>
         set({
           siteId: null,
           siteName: '我的作品集',
-          template: 'gallery',
-          data: { ...createGallerySampleData(), name: name?.trim() || '' },
+          template,
+          data: buildArtistPreviewData({ name, title, location }),
           dirty: false,
           saving: false,
         }),
+      newArtistSite: (name) =>
+        set((state) => ({
+          siteId: null,
+          siteName: '我的作品集',
+          data: { ...createGallerySampleData(), name: name?.trim() || '' },
+          dirty: false,
+          saving: false,
+          template: state.template,
+        })),
       loadArtistSite: (record) =>
         set({
           siteId: record.id,
@@ -249,6 +266,7 @@ export const useArtistEditorStore = create<ArtistEditorState>()(
       partialize: (state) => ({
         siteId: state.siteId,
         siteName: state.siteName,
+        template: state.template,
         data: state.data,
         dirty: state.dirty,
       }),

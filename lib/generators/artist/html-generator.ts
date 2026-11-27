@@ -9,8 +9,14 @@ import { INDEX_CSS, renderIndexBody } from './index-sheet'
 import { STUDIO_CSS, renderStudioBody } from './studio'
 import { SCROLL_CSS, renderScrollBody } from './scroll'
 import { POSTER_CSS, renderPosterBody } from './poster'
+import { renderAlbumBody, renderAlbumCSS } from './album'
+import { renderDarkroomBody, renderDarkroomCSS } from './darkroom'
+import { renderAtelierBody, renderAtelierCSS } from './atelier'
+import { renderVitrineBody, renderVitrineCSS } from './vitrine'
+import { renderCardBody, renderCardCSS } from './card'
+import { renderRubbingBody, renderRubbingCSS } from './rubbing'
 
-/** 按模板取片段：七套版式共用同一份数据契约 */
+/** 按模板取片段：十三套版式共用同一份数据契约 */
 export function renderArtistFragment(
   data: ArtistSiteData,
   template: ArtistTemplateName = 'gallery'
@@ -28,6 +34,18 @@ export function renderArtistFragment(
       return { css: SCROLL_CSS, body: renderScrollBody(data) }
     case 'poster':
       return { css: POSTER_CSS, body: renderPosterBody(data) }
+    case 'album':
+      return { css: renderAlbumCSS(), body: renderAlbumBody(data) }
+    case 'darkroom':
+      return { css: renderDarkroomCSS(), body: renderDarkroomBody(data) }
+    case 'atelier':
+      return { css: renderAtelierCSS(), body: renderAtelierBody(data) }
+    case 'vitrine':
+      return { css: renderVitrineCSS(data), body: renderVitrineBody(data) }
+    case 'card':
+      return { css: renderCardCSS(), body: renderCardBody(data) }
+    case 'rubbing':
+      return { css: renderRubbingCSS(), body: renderRubbingBody(data) }
     default:
       return { css: renderGalleryCSS(data), body: renderGalleryBody(data) }
   }

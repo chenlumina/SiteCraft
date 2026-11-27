@@ -156,6 +156,80 @@ describe('Gallery 真实渲染器', () => {
       assert.ok(head.includes(label), '表头应含 ' + label)
   })
 
+  it('相册版式：双页对开、重点相框、系列章节与注记区都在', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'album')
+    assert.ok(html.includes('al-spread'), '应有摊开的双页容器')
+    assert.ok(html.includes('al-feature'), '重点作品应有白边相框')
+    assert.ok(html.includes('al-stick'), '扉页应有胶带贴的小照片')
+    assert.ok(html.includes('al-chapter'), '系列应按册页章节组织')
+    assert.ok(html.includes('Photo Album · SiteCraft'), '页脚应标记为相册')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
+  it('暗房版式：冲印流水线——底片条、显影呼吸区、晾衣绳、批号贴纸', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'darkroom')
+    assert.ok(html.includes('dk-film'), '① 应有底片段')
+    assert.ok(html.includes('dk-bath'), '② 应有显影段')
+    assert.ok(html.includes('dk-develop'), '② 显影段应有显影动画')
+    assert.ok(html.includes('dk-line-rope'), '③ 应有晾衣绳')
+    assert.ok(html.includes('dk-peg'), '③ 照片应上绳斜挂而非网格')
+    assert.ok(html.includes('dk-note'), '④ 展历应是批号贴纸')
+    assert.ok(html.includes('dk-desk') === false, '不应残留旧骨架类名')
+    assert.ok(!html.includes('dk-zones') && !html.includes('dk-series'), '旧的系列网格应已删除')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
+  it('蓝图版式：图框散落叠放、尺寸标注线、规范图签栏表格', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'atelier')
+    assert.ok(html.includes('at-sheet-frame'), '应有外图框（对分标记的图纸）')
+    assert.ok(html.includes('at-desk-grid'), '应有散落图版桌')
+    assert.ok(html.includes('at-plate--top'), '重点作品应是桌面最上层')
+    assert.ok(html.includes('at-dim'), '应有真实尺寸标注线')
+    assert.ok(html.includes('at-sign-table'), '展历应是规范图签栏表格')
+    assert.ok(html.includes('at-title-block'), '应有图纸标题栏')
+    assert.ok(!html.includes('at-zones') && !html.includes('at-zone-head'), '旧的图号分区应已删除')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
+  it('拓片版式：连续长卷——去卡片化、文图交替、卷尾竖排题跋、宋体直接显形', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'rubbing')
+    assert.ok(html.includes('rb-scroll'), '应有连续长卷容器')
+    assert.ok(html.includes('rb-section'), '应有文图交替的卷读单元')
+    assert.ok(html.includes('rb-colophon-side'), '应有竖排文字侧栏')
+    assert.ok(html.includes('rb-end-vert'), '展历应是卷尾竖排题跋')
+    assert.ok(html.includes('rb-opening'), '卷首应有直接显形的题名段')
+    assert.ok(
+      html.includes('Stone Rubbing · SiteCraft') || html.includes('Inked on one scroll'),
+      '页脚应标记为拓片'
+    )
+    assert.ok(
+      !html.includes('rb-stones') && !html.includes('rb-stone-head'),
+      '旧的碑石分区应已删除'
+    )
+    assert.ok(!html.includes('rb-rise'), '拓片不应有 rise 入场动画——拓印是直接显形')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
+  it('橱窗版式：招牌灯箱、搁板陈列、价签与玻璃反光都在', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'vitrine')
+    assert.ok(html.includes('vt-signboard'), '应有招牌灯箱')
+    assert.ok(html.includes('vt-shelf'), '系列应按搁板陈列')
+    assert.ok(html.includes('vt-tag'), '作品应有价签')
+    assert.ok(html.includes('vt-glass-col'), '应有玻璃反光栏')
+    assert.ok(html.includes('Vitrine · SiteCraft'), '页脚应标记为橱窗')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
+  it('名片版式：名片本体、竖排联系、折叠作品与展历都在', () => {
+    const html = generateArtistSiteHTML(createGallerySampleData(), 'card')
+    assert.ok(html.includes('cd-card'), '应有名片本体')
+    assert.ok(html.includes('cd-contact'), '应有竖排联系方式')
+    assert.ok(html.includes('cd-back'), '应有名片背面的折叠区')
+    assert.ok(html.includes('<details'), '背面折叠应使用原生 details')
+    assert.ok(html.includes('Card · SiteCraft'), '页脚应标记为名片')
+    assert.ok(!html.includes('<script'), '零脚本')
+  })
+
   it('合作区块：有内容才渲染，接单状态可切换，邮件带主题', () => {
     // 示例人物是已故画家，默认不接单：只保留「收藏说明」一行
     const sample = createGallerySampleData()

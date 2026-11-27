@@ -21,6 +21,12 @@ const TEMPLATE_LABEL: Record<ArtistTemplateName, string> = {
   studio: '工作室',
   scroll: '长卷',
   poster: '海报墙',
+  album: '相册',
+  darkroom: '暗房',
+  atelier: '蓝图',
+  vitrine: '橱窗',
+  card: '名片',
+  rubbing: '拓片',
 }
 
 export function ArtistSites() {

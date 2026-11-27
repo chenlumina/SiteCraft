@@ -59,7 +59,7 @@ export const GALLERY_CSS = `
 .ag-section-head h2{margin:0;font-family:Georgia,serif;font-size:24px}
 .ag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 24px}
 .ag-work{margin:0;min-width:0}
-.ag-work-cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e4e4df}
+.ag-work-cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;background:#e4e4df}
 .ag-work h3{margin:14px 0 0;font-family:Georgia,serif;font-size:22px;line-height:1.3;overflow-wrap:anywhere}
 .ag-work p{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:var(--ag-muted)}
 .ag-media-list{display:grid;gap:12px;margin-top:14px}

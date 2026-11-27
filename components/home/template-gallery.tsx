@@ -81,6 +81,48 @@ const ARTIST_SHOWCASE = [
     color: '#c8341f',
     mood: 'light' as const,
   },
+  {
+    id: 'album',
+    displayName: '相册',
+    tagline: '摊开的照片书，白边相框与胶带',
+    color: '#8a6d3b',
+    mood: 'light' as const,
+  },
+  {
+    id: 'darkroom',
+    displayName: '暗房',
+    tagline: '红色安全灯下的底片条',
+    color: '#e8524a',
+    mood: 'dark' as const,
+  },
+  {
+    id: 'atelier',
+    displayName: '蓝图',
+    tagline: '制图桌上的图版与图签',
+    color: '#0e2a3a',
+    mood: 'dark' as const,
+  },
+  {
+    id: 'vitrine',
+    displayName: '橱窗',
+    tagline: '街角商店的招牌与搁板',
+    color: '#b4552d',
+    mood: 'light' as const,
+  },
+  {
+    id: 'card',
+    displayName: '名片',
+    tagline: '一屏讲完的极简名片',
+    color: '#1c1e22',
+    mood: 'light' as const,
+  },
+  {
+    id: 'rubbing',
+    displayName: '拓片',
+    tagline: '碑帖黑底白字与朱砂小印',
+    color: '#b3402e',
+    mood: 'dark' as const,
+  },
 ]
 const ArtistSiteFrame = dynamic(
   () => import('@/components/artist-editor/artist-site-frame').then((m) => m.ArtistSiteFrame),
@@ -219,7 +261,7 @@ export function TemplateGallery({
           {scope === 'artist' ? 'Portfolio templates' : 'Templates'}
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          {scope === 'artist' ? '七套版式，七种看法' : '十三套版式，十三种性格'}
+          {scope === 'artist' ? '八套版式，八种看法' : '十三套版式，十三种性格'}
         </h2>
         <p className={cn('mt-3', tone.muted)}>
           {scope === 'artist'
