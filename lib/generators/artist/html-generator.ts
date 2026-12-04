@@ -15,6 +15,7 @@ import { renderAtelierBody, renderAtelierCSS } from './atelier'
 import { renderVitrineBody, renderVitrineCSS } from './vitrine'
 import { renderCardBody, renderCardCSS } from './card'
 import { renderRubbingBody, renderRubbingCSS } from './rubbing'
+import { ARTIST_TOKENS, artistDesignTokens, artistTokenBridge, withDesignTokens } from '../tokens'
 
 /** 按模板取片段：十三套版式共用同一份数据契约 */
 export function renderArtistFragment(
@@ -56,6 +57,14 @@ export function generateArtistSiteHTML(
   template: ArtistTemplateName = 'gallery'
 ): string {
   const { css, body } = renderArtistFragment(data, template)
+  // 强调色 = 该版式自己的观点（不随用户主题色漂移），与版式里的字面量保持一致
+  const accent = ARTIST_TOKENS[template].accent
+  // token 段在前、bridge 段在后：bridge 必须压过版式里的字面量声明
+  const styled = withDesignTokens(
+    css,
+    artistDesignTokens(template, accent),
+    artistTokenBridge(template)
+  )
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -64,7 +73,7 @@ export function generateArtistSiteHTML(
 <title>${esc(data.name)} · ${esc(data.title)}</title>
 <meta name="description" content="${esc(data.bio.trim() || `${data.name} 的艺术作品集`)}">
 <meta name="generator" content="SiteCraft 个人官网生成器">
-<style>${css}</style>
+<style>${styled}</style>
 </head>
 <body style="margin:0;background:#f3f3f0">
 ${body}

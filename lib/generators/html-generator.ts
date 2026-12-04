@@ -20,6 +20,9 @@ import type { SiteData, TemplateName } from '@/types'
 import { esc } from './escape'
 import { renderSiteBody } from './render-body'
 import { renderSiteCSS, TEMPLATE_BG } from './styles'
+import { devDesignTokens, devTokenBridge, withDesignTokens } from './tokens'
+import { getTemplate } from '@/lib/templates'
+import { isValidHexColor } from '@/lib/utils'
 
 export { DEFAULT_AVATAR_DATA_URI, DEFAULT_AVATAR_PATH, TEMPLATE_BG } from './styles'
 
@@ -37,6 +40,12 @@ export function renderSiteFragment(
  */
 export function generateSiteHTML(data: SiteData, template: TemplateName): string {
   const { css, body } = renderSiteFragment(data, template)
+  // 与 styles.renderSiteCSS 同一套主题色解析规则：非法 hex 回退版式默认色
+  const sp = isValidHexColor(data.theme.primaryColor)
+    ? data.theme.primaryColor
+    : getTemplate(template).defaultColor
+  // token 段在前、bridge 段在后：bridge 必须压过版式里的字面量声明
+  const styled = withDesignTokens(css, devDesignTokens(template, sp), devTokenBridge(template, sp))
   const title = `${esc(data.name)} · ${esc(data.title)}`
   const description = esc(data.bio.trim() || `${data.name} 的个人官网`)
   const favicon =
@@ -54,7 +63,7 @@ export function generateSiteHTML(data: SiteData, template: TemplateName): string
 <meta name="generator" content="SiteCraft 个人官网生成器">
 <link rel="icon" href="${favicon}">
 <style>
-${css}
+${styled}
 html{scroll-behavior:smooth;scrollbar-color:${TEMPLATE_BG[template]} auto}
 body{margin:0;background:${TEMPLATE_BG[template]}}
 </style>
