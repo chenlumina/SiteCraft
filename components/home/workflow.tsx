@@ -2,6 +2,10 @@
  * 「三步上线」区块：印刷品式编号步骤——发丝顶线 + 序号 + 衬线标题。
  * 无连接线、无彩色图标；内容与排版本身承担表达。
  */
+import { ARTIST_TEMPLATES } from '@/lib/artist/artist-templates'
+import { TEMPLATES } from '@/lib/templates'
+import { cnNumber } from '@/lib/utils'
+
 const STEPS = [
   {
     title: '填写资料',
@@ -10,8 +14,8 @@ const STEPS = [
   },
   {
     title: '挑选版式',
-    description:
-      '十三套开发者版式一键切换，主题色随版式联动，也可自定义；艺术方向另有七套作品集版式。',
+    // 数量从模板清单实时取，新增版式时文案自动跟上，不再靠手写数字
+    description: `${cnNumber(TEMPLATES.length)}套开发者版式一键切换，主题色随版式联动，也可自定义；艺术方向另有${cnNumber(ARTIST_TEMPLATES.length)}套作品集版式。`,
   },
   {
     title: '导出部署',

@@ -51,8 +51,28 @@ export function formatDateTime(iso: string | number): string {
 }
 
 export function safeFileName(name: string): string {
-  const cleaned = name.trim().replace(/[\\/:*?"<>|]/g, '').slice(0, 60)
+  const cleaned = name
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, '')
+    .slice(0, 60)
   return cleaned || 'my-site'
+}
+
+/**
+ * 中文数字（0–99），仅供「十三套版式」这类排版性文案使用。
+ * 数量若写死在文案里，新增模板时必然与列表脱节（曾出现「八套」配「十三套」）。
+ */
+export function cnNumber(n: number): string {
+  const digits = '零一二三四五六七八九'
+  if (!Number.isFinite(n) || n < 0) return '零'
+  if (n < 10) return digits[n]
+  if (n < 20) return n === 10 ? '十' : `十${digits[n % 10]}`
+  if (n < 100) {
+    const tens = Math.floor(n / 10)
+    const rest = n % 10
+    return `${digits[tens]}十${rest ? digits[rest] : ''}`
+  }
+  return String(n)
 }
 
 /**

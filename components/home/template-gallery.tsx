@@ -1,7 +1,7 @@
 /**
  * 模板画廊 —— 「样册」式浏览（取代同构卡片的堆砌），按身份分开陈列：
- * 开发者首页只列 13 套开发者版式，艺术首页只列 7 套艺术作品集版式，
- * 不再把两个方向的版式混在同一张索引里（此前 14 号起混入艺术版式，容易误导）。
+ * 开发者首页只列开发者版式，艺术首页只列艺术作品集版式，
+ * 各自清单长度从模板表实时取，不再把两个方向的版式混在同一张索引里。
  * 左：当前样张的真实渲染（SiteFrame + 缩放），装进印刷 Plate 框——
  *     双细线框 + 四角裁切规线 + 「PLATE nn / 总数」铭牌，全视口 sticky 随索引滚动常驻；
  * 右：编辑索引（编号 / 色点 / 衬线名 / 斜体标语 / 深浅标签），
@@ -24,7 +24,7 @@ import type { ArtistTemplateName } from '@/types/artist'
 import { TEMPLATES } from '@/lib/templates'
 import { SiteFrame } from '@/components/templates/site-frame'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
+import { cn, cnNumber } from '@/lib/utils'
 import { useReveal } from '@/lib/hooks/use-reveal'
 
 /**
@@ -261,11 +261,13 @@ export function TemplateGallery({
           {scope === 'artist' ? 'Portfolio templates' : 'Templates'}
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          {scope === 'artist' ? '八套版式，八种看法' : '十三套版式，十三种性格'}
+          {scope === 'artist'
+            ? `${cnNumber(items.length)}套版式，${cnNumber(items.length)}种看法`
+            : `${cnNumber(items.length)}套版式，${cnNumber(items.length)}种性格`}
         </h2>
         <p className={cn('mt-3', tone.muted)}>
           {scope === 'artist'
-            ? '同一批作品，换一种观看方式：画册、动线、选片台、藏品目录、工作台、手卷、海报墙。样张是真实渲染，选中即进入编辑器。'
+            ? '同一批作品，换一种观看方式：从画册到暗房，从橱窗到拓片。样张是真实渲染，选中即进入编辑器。'
             : '像翻样册一样浏览：索引悬停即换，样张全部真实渲染，看到的就是选用后得到的。艺术作品集版式在艺术方向首页单独陈列。'}
         </p>
       </div>

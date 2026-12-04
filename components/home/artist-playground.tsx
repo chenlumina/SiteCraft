@@ -104,7 +104,9 @@ export function ArtistPlayground({ visitorName = '' }: { visitorName?: string })
       <div className="reveal grid gap-5 lg:grid-cols-[320px_1fr]">
         <div className="border-black/12 space-y-4 rounded-xl border bg-white/70 p-5">
           <div>
-            <p className="mb-2 text-xs font-semibold text-black/60">① 版式（7 套）</p>
+            <p className="mb-2 text-xs font-semibold text-black/60">
+              ① 版式（{TEMPLATES.length} 套）
+            </p>
             <div className="grid grid-cols-2 gap-2">
               {TEMPLATES.map((item) => (
                 <button

@@ -11,7 +11,7 @@ import { ArrowRight, Palette, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { useEditorStore } from '@/lib/stores/editor-store'
 import { TEMPLATES, getTemplate } from '@/lib/templates'
-import { isValidHexColor } from '@/lib/utils'
+import { cnNumber, isValidHexColor } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { contrastInk } from '@/lib/generators/color'
 import { Input } from '@/components/ui/input'
@@ -156,7 +156,10 @@ export function ThemePanel() {
         </div>
       </FormSection>
 
-      <FormSection title="模板风格" description="十三套模板各自拥有独立的版式与气质">
+      <FormSection
+        title="模板风格"
+        description={`${cnNumber(TEMPLATES.length)}套模板各自拥有独立的版式与气质`}
+      >
         <div className="grid grid-cols-2 gap-2">
           {TEMPLATES.map((t) => {
             const active = template === t.name

@@ -15,6 +15,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { TEMPLATES } from '@/lib/templates'
+import { cnNumber } from '@/lib/utils'
 
 /* 印刷进程色 + 印泥红 + 咖啡渍：主题自带色板 */
 const SEAL = '#9e2b25'
@@ -350,7 +352,7 @@ function MarginaliaNote({ className }: { className?: string }) {
         className="marginalia-draw"
       />
       <text x="6" y="80" fill={SEAL} fontSize="13" fontStyle="italic" className="font-display">
-        十三套，全部真实渲染
+        {cnNumber(TEMPLATES.length)}套，全部真实渲染
       </text>
     </svg>
   )
