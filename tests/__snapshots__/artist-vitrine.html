@@ -6,7 +6,18 @@
 <title>文森特·梵高 · 后印象派画家 · 1853–1890</title>
 <meta name="description" content="1853 年生于荷兰津德尔特，1890 年在法国奥维尔去世。二十七岁转向绘画，此后十年留下约九百幅油画与近千件素描。他用厚涂与互补色记录麦田、夜空、卧室与劳作的人，生前几乎未被承认。">
 <meta name="generator" content="SiteCraft 个人官网生成器">
-<style>:root{color-scheme:light;--color-bg:#faf6ef;--color-surface:#ffffff;--color-text:#20242c;--color-text-secondary:#6b7078;--color-accent:#20242c;--color-border:rgba(32,36,44,.15);--font-display:Georgia,'Times New Roman',serif;--font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--space-xs:8px;--space-sm:16px;--space-md:32px;--space-lg:64px;--space-xl:96px;--text-xs:11px;--text-sm:13px;--text-base:16px;--text-lg:20px;--text-xl:25px;--text-2xl:31px;--text-3xl:48px;--radius-sm:1px;--radius-md:3px;--ease-enter:cubic-bezier(.22,1,.36,1);--ease-hover:ease;--duration-fast:0.18s;--duration-normal:0.35s;--duration-enter:0.75s}
+<style>:root{color-scheme:light;--color-bg:#faf6ef;--color-surface:#ffffff;--color-text:#20242c;--color-text-secondary:#6b7078;--color-accent:#20242c;--color-accent-hover:#1a1e24;--color-border:rgba(32,36,44,.15);--font-display:Georgia,'Times New Roman',serif;--font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--space-xs:8px;--space-sm:16px;--space-md:32px;--space-lg:64px;--space-xl:96px;--text-xs:11px;--text-sm:13px;--text-base:16px;--text-lg:20px;--text-xl:25px;--text-2xl:31px;--text-3xl:48px;--text-hero:clamp(2.7rem,7.2vw,5.6rem);--radius-sm:1px;--radius-md:3px;--ease-enter:cubic-bezier(.22,1,.36,1);--ease-hover:ease;--duration-fast:0.18s;--duration-normal:0.35s;--duration-enter:0.75s}
+
+/* 交互反馈：与开发方向的 BASE_CSS 同一组缓动曲线（规范 7.2） */
+.site-root :where(a,button){transition:color .22s cubic-bezier(.22,.7,.2,1),background-color .22s cubic-bezier(.22,.7,.2,1),border-color .22s cubic-bezier(.22,.7,.2,1),opacity .22s}
+.site-root :where(a,button):active{opacity:.75}
+/* 触摸下限：导航 / 页眉 / 页脚的链接垫到 24px */
+.site-root :where(nav,header,footer) a{display:inline-flex;align-items:center;min-height:24px}
+.site-root :where(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+.site-root *,.site-root *::before,.site-root *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
 
 .artist-vitrine{--vt-bg:#faf6ef;--vt-fg:#20242c;--vt-muted:#6b7078;--vt-line:rgba(32,36,44,.15);--vt-glass:rgba(255,255,255,.5);min-height:100%;background:var(--vt-bg);color:var(--vt-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
 .artist-vitrine *{box-sizing:border-box}
@@ -69,9 +80,10 @@
 @media (prefers-reduced-motion:reduce){.artist-vitrine *{animation:none!important;transition:none!important}}
 
 .artist-vitrine{--vt-accent:#1f4e79}
+.artist-vitrine .vt-featured-tag,.artist-vitrine .vt-featured-tag *{color:#fff}
 .artist-vitrine{--vt-bg:var(--color-bg,#faf6ef);--vt-fg:var(--color-text,#20242c);--vt-muted:var(--color-text-secondary,#6b7078);--vt-line:var(--color-border,rgba(32,36,44,.15))}</style>
 </head>
-<body style="margin:0;background:#f3f3f0">
+<body style="margin:0;background:#faf6ef">
 <div class="site-root artist-vitrine site-vitrine">
 <header class="vt-signboard"><span class="vt-name">文森特·梵高</span><span class="vt-title-tag">Vitrine · 后印象派画家 · 1853–1890</span></header>
 <div class="vt-head"><nav class="vt-nav" aria-label="作品导航"><a href="#shelves">陈列</a><a href="#notes">注记</a><a href="#about">关于</a><a href="mailto:vincent@example.com">联系</a></nav><span class="vt-hours">Open by appointment</span></div>

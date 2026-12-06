@@ -75,6 +75,19 @@ export const SCALES = {
   },
 } as const
 
+/** 把 #rrggbb 压暗一档，用于 hover 态；rgba() 之类原样返回 */
+function darken(hex: string, ratio = 0.18): string {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return hex
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (v: number) => Math.max(0, Math.round(v * (1 - ratio)))
+  return (
+    '#' +
+    [ch((n >> 16) & 255), ch((n >> 8) & 255), ch(n & 255)]
+      .map((v) => v.toString(16).padStart(2, '0'))
+      .join('')
+  )
+}
+
 /** 生成 `:root{…}`：规范命名在前，刻度在后，值一律不加引号以免 var() 解析失败 */
 export function designTokenCSS(t: DesignTokens): string {
   const scale = (prefix: string, entries: Record<string, string>) =>
@@ -89,6 +102,7 @@ export function designTokenCSS(t: DesignTokens): string {
     `--color-text:${t.text};` +
     `--color-text-secondary:${t.muted};` +
     `--color-accent:${t.accent};` +
+    `--color-accent-hover:${darken(t.accent)};` +
     `--color-border:${t.border};` +
     `--font-display:${t.fontDisplay};` +
     `--font-body:${t.fontBody};` +
@@ -97,6 +111,7 @@ export function designTokenCSS(t: DesignTokens): string {
     ';' +
     scale('text', SCALES.text) +
     ';' +
+    '--text-hero:clamp(2.7rem,7.2vw,5.6rem);' +
     scale('radius', SCALES.radius) +
     ';' +
     `--ease-enter:${SCALES.motion.enter};` +
@@ -454,7 +469,7 @@ export const ARTIST_TOKENS: Record<ArtistTemplateName, TemplateTokenSpec> = {
     bg: '#f6f1e7',
     surface: '#f6f1e7',
     text: '#2a2620',
-    muted: '#7a746a',
+    muted: '#6d675e',
     border: 'rgba(42,38,32,.16)',
     accent: '#2a2620',
     fontDisplay: A_SERIF,
@@ -529,7 +544,7 @@ export const ARTIST_TOKENS: Record<ArtistTemplateName, TemplateTokenSpec> = {
     bg: '#f4f2ec',
     surface: '#f4f2ec',
     text: '#1c1e22',
-    muted: '#75797f',
+    muted: '#5f6368',
     border: 'rgba(28,30,34,.16)',
     accent: '#1c1e22',
     fontDisplay: A_SERIF,

@@ -2,6 +2,7 @@
 import type { ArtistSiteData } from '@/types/artist'
 import { esc } from '../escape'
 import type { ArtistTemplateName } from '@/types/artist'
+import { ARTIST_BASE_CSS } from './base'
 import { renderGalleryBody, renderGalleryCSS } from './gallery'
 import { renderExhibitionBody, renderExhibitionCSS } from './exhibition'
 import { CONTACT_CSS, renderContactBody } from './contact-sheet'
@@ -17,10 +18,18 @@ import { renderCardBody, renderCardCSS } from './card'
 import { renderRubbingBody, renderRubbingCSS } from './rubbing'
 import { ARTIST_TOKENS, artistDesignTokens, artistTokenBridge, withDesignTokens } from '../tokens'
 
-/** 按模板取片段：十三套版式共用同一份数据契约 */
+/** 按模板取片段：十三套版式共用同一份数据契约与同一份无障碍底座 */
 export function renderArtistFragment(
   data: ArtistSiteData,
   template: ArtistTemplateName = 'gallery'
+): { css: string; body: string } {
+  const fragment = renderTemplateFragment(data, template)
+  return { css: `${ARTIST_BASE_CSS}\n${fragment.css}`, body: fragment.body }
+}
+
+function renderTemplateFragment(
+  data: ArtistSiteData,
+  template: ArtistTemplateName
 ): { css: string; body: string } {
   switch (template) {
     case 'exhibition':
@@ -75,7 +84,7 @@ export function generateArtistSiteHTML(
 <meta name="generator" content="SiteCraft 个人官网生成器">
 <style>${styled}</style>
 </head>
-<body style="margin:0;background:#f3f3f0">
+<body style="margin:0;background:${ARTIST_TOKENS[template].bg}">
 ${body}
 </body>
 </html>`

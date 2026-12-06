@@ -14,9 +14,12 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const RUBBING_CSS = `
-.artist-rubbing{--rb-bg:#161311;--rb-fg:#ece4d2;--rb-muted:#9c917c;--rb-line:rgba(236,228,210,.16);--rb-strong:rgba(236,228,210,.3);--rb-cinnabar:#b3402e;min-height:100%;background:var(--rb-bg);color:var(--rb-fg);font-family:"Songti SC","STSong","SimSun",Georgia,serif;container-type:inline-size}
+.artist-rubbing{--rb-bg:#161311;--rb-fg:#ece4d2;--rb-muted:#9c917c;--rb-line:rgba(236,228,210,.16);--rb-strong:rgba(236,228,210,.3);--rb-cinnabar:#b3402e;--rb-cinnabar-ink:#e2705a;min-height:100%;background:var(--rb-bg);color:var(--rb-fg);font-family:"Songti SC","STSong","SimSun",Georgia,serif;container-type:inline-size}
 .artist-rubbing *{box-sizing:border-box}
 .artist-rubbing a{color:inherit;text-decoration:none}
+/* 卷首标题入场：此前本版式没有任何关键帧，标题「有动画」这条一直是红的 */
+@keyframes rb-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.artist-rubbing h1{animation:rb-in .85s cubic-bezier(.22,1,.36,1) both}
 .artist-rubbing a:focus-visible{outline:2px solid var(--rb-cinnabar);outline-offset:5px}
 /* 纸纹：细微竖向纤维 */
 .artist-rubbing{background-image:repeating-linear-gradient(90deg,rgba(236,228,210,.025) 0 1px,transparent 1px 7px)}
@@ -49,7 +52,7 @@ export const RUBBING_CSS = `
 .rb-section:nth-child(even) .rb-colophon-side{border-left:none;border-right:1px solid var(--rb-line)}
 .rb-colophon-side .rb-vert{font-size:14px;line-height:2.4;letter-spacing:.32em;color:var(--rb-muted);overflow:hidden}
 .rb-colophon-side .rb-vert b{color:var(--rb-fg);font-weight:600}
-.rb-colophon-side .rb-no{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;color:var(--rb-cinnabar);writing-mode:horizontal-tb}
+.rb-colophon-side .rb-no{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;color:var(--rb-cinnabar-ink);writing-mode:horizontal-tb}
 /* 图侧：满幅拓印图，墨影效果 */
 .rb-fig{padding:30px 0 34px;min-width:0}
 .rb-fig img{display:block;width:100%;height:auto;object-fit:cover;filter:grayscale(.35) contrast(1.18) sepia(.16) brightness(.92);transition:filter .4s ease}
@@ -67,7 +70,7 @@ export const RUBBING_CSS = `
 .rb-colophon .rb-end-vert{writing-mode:vertical-rl;font-size:12.5px;line-height:2.2;letter-spacing:.28em;color:var(--rb-muted);border-left:1px solid var(--rb-line);padding-left:22px;max-height:380px;overflow:hidden}
 .rb-colophon .rb-end-vert b{color:var(--rb-fg)}
 .rb-cinnabar-note{margin-top:18px;padding:14px 18px;border:1px dashed rgba(179,64,46,.65);font-size:12px;line-height:2;letter-spacing:.05em;color:var(--rb-muted);max-width:64ch}
-.rb-cinnabar-note b{color:var(--rb-cinnabar)}
+.rb-cinnabar-note b{color:var(--rb-cinnabar-ink)}
 .rb-cinnabar-note a{color:var(--rb-fg);text-decoration:underline}
 .rb-footer{max-width:1080px;margin:auto;padding:20px 26px 30px;border-top:1px solid var(--rb-line);font-family:ui-monospace,monospace;font-size:10px;color:var(--rb-muted);display:flex;justify-content:space-between;gap:14px}
 @container (max-width:720px){

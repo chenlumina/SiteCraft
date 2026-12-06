@@ -1,5 +1,6 @@
 /**
- * 版式度量门（design gate）v2：面向 12 套版式的通用审计，不依赖某套的类名。
+ * 版式度量门（design gate）v3：面向全部 26 套版式（13 开发 + 13 艺术）的通用审计，
+ * 不依赖某套的类名，被检查清单从模板单一来源派生。
  *
  * 断言的六件事（都是可量化、与审美无关的硬指标）：
  * 1. 横向溢出：390 / 1440 两档都不能出现滚动条。
@@ -10,7 +11,7 @@
  * 5. CSS 能力探针（直接读产物里的 <style>）：prefers-reduced-motion / :focus-visible / @keyframes。
  * 6. 交互目标尺寸：移动端每个可见链接的可点高度 ≥ 28px（触摸下限的宽松值）。
  *
- * 用法：node scripts/design-check.mjs [template...]   缺省跑全部 12 套
+ * 用法：node scripts/design-check.mjs [template...]   缺省跑全部 26 套
  */
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
@@ -22,6 +23,8 @@ import { generateSiteHTML } from '../lib/generators/html-generator'
 import { createSampleData } from '../lib/sample-data'
 import { generateArtistSiteHTML } from '../lib/generators/artist/html-generator'
 import { createGallerySampleData } from '../lib/artist/sample-gallery'
+import { TEMPLATES } from '../lib/templates'
+import { ARTIST_TEMPLATES } from '../lib/artist/artist-templates'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const outDir = path.join(root, 'screenshots')
@@ -29,27 +32,27 @@ const htmlDir = path.join(root, '.design-out')
 fs.mkdirSync(outDir, { recursive: true })
 fs.mkdirSync(htmlDir, { recursive: true })
 
-const ALL = ['minimal', 'tech', 'creative', 'professional', 'ink', 'brutal', 'aurora', 'editorial', 'gold', 'vapor', 'swiss', 'kraft', 'metro', 'gallery', 'exhibition', 'contact', 'index', 'studio', 'scroll', 'poster']
+const ARTIST_LABELS = ARTIST_TEMPLATES.map((t) => t.name)
+const ALL = [...TEMPLATES.map((t) => t.name), ...ARTIST_LABELS]
 
 /**
  * 每个被检查的对象：标签 + 产物 HTML。
- * gallery 走的是艺术专用渲染器，但视觉规矩和 13 套一致——
- * 所以它必须吃同一批断言，否则"导出引用外部路径"这种漏网还会再犯。
+ * 两张清单都从模板单一来源派生——此前艺术清单手写 7 套，
+ * 新增的 album / darkroom / atelier / vitrine / card / rubbing 六套从未进过这道门。
  */
 function buildCases() {
-  const ARTIST_LABELS = ['gallery', 'exhibition', 'contact', 'index', 'studio', 'scroll', 'poster']
-  const cases = ALL.filter((name) => !ARTIST_LABELS.includes(name)).map((name) => ({
-    label: name,
-    html: generateSiteHTML(createSampleData(), name),
-  }))
-  cases.push({ label: 'gallery', html: generateArtistSiteHTML(createGallerySampleData(), 'gallery') })
-  cases.push({ label: 'exhibition', html: generateArtistSiteHTML(createGallerySampleData(), 'exhibition') })
-  cases.push({ label: 'contact', html: generateArtistSiteHTML(createGallerySampleData(), 'contact') })
-  cases.push({ label: 'index', html: generateArtistSiteHTML(createGallerySampleData(), 'index') })
-  cases.push({ label: 'studio', html: generateArtistSiteHTML(createGallerySampleData(), 'studio') })
-  cases.push({ label: 'scroll', html: generateArtistSiteHTML(createGallerySampleData(), 'scroll') })
-  cases.push({ label: 'poster', html: generateArtistSiteHTML(createGallerySampleData(), 'poster') })
-  return cases
+  const artistData = createGallerySampleData()
+  const sampleData = createSampleData()
+  return [
+    ...TEMPLATES.map((meta) => ({
+      label: meta.name,
+      html: generateSiteHTML(sampleData, meta.name),
+    })),
+    ...ARTIST_LABELS.map((name) => ({
+      label: name,
+      html: generateArtistSiteHTML(artistData, name),
+    })),
+  ]
 }
 const targets = process.argv.slice(2).length ? process.argv.slice(2) : ALL
 
@@ -155,13 +158,24 @@ for (const { label: tpl, html } of selected) {
         if (r.width < 2 || r.height < 2) continue
         const fg = parse(cs.color)
         if (!fg) continue
-        const cr = ratio(fg, effBg(el))
+        const bgc = effBg(el)
+        const cr = ratio(fg, bgc)
         const size = parseFloat(cs.fontSize)
         const bold = (parseInt(cs.fontWeight, 10) || 400) >= 700
         const large = size >= 24 || (size >= 18.66 && bold)
         const need = large ? 3 : 4.5
         if (!worst || cr - need < worst.cr - worst.need) {
-          worst = { cr: Math.round(cr * 100) / 100, need, text: (el.textContent || '').trim().slice(0, 14), size, tag: el.tagName.toLowerCase(), cls: el.className }
+          worst = {
+            cr: Math.round(cr * 100) / 100,
+            need,
+            text: (el.textContent || '').trim().slice(0, 14),
+            size,
+            tag: el.tagName.toLowerCase(),
+            cls: el.className,
+            // 带上前景/有效底色，失败时能直接看出该改哪个变量，不必再开浏览器
+            fg: cs.color,
+            bgc: 'rgb(' + bgc.join(',') + ')',
+          }
         }
       }
 
@@ -223,7 +237,7 @@ for (const { label: tpl, html } of selected) {
       tpl,
       label + ' 正文对比度',
       m.worst && m.worst.cr >= m.worst.need,
-      m.worst ? m.worst.cr + ' / 需 ' + m.worst.need + ' <' + m.worst.tag + '> "' + m.worst.text + '" ' + m.worst.size + 'px' : 'no text'
+      m.worst ? m.worst.cr + ' / 需 ' + m.worst.need + ' <' + m.worst.tag + '> "' + m.worst.text + '" ' + m.worst.size + 'px ' + m.worst.fg + ' on ' + m.worst.bgc + ' .' + String(m.worst.cls).trim().replace(/\s+/g, '.') : 'no text'
     )
     if (vp.tag === 'mobile') {
       check(tpl, label + ' 块状链接可点高度 ≥24', m.minTap >= 24, m.minTap + 'px')

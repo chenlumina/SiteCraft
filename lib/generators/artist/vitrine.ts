@@ -162,5 +162,7 @@ export function renderVitrineCSS(data: ArtistSiteData): string {
   const accent = /^#[0-9a-fA-F]{6}$/.test(data.theme.primaryColor)
     ? data.theme.primaryColor
     : '#b4552d'
-  return `${VITRINE_CSS}\n.artist-vitrine{--vt-accent:${accent}}`
+  // 橱窗标签压在强调色底上，必须强制白字：强调色可能被用户主题色改成深色（如 #1f4e79），
+  // 而 `.vt-main p{color:var(--vt-muted)}` 的特异性会盖掉标签自己的 color:#fff，实测对比度跌到 1.74
+  return `${VITRINE_CSS}\n.artist-vitrine{--vt-accent:${accent}}\n.artist-vitrine .vt-featured-tag,.artist-vitrine .vt-featured-tag *{color:#fff}`
 }

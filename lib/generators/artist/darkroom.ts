@@ -13,7 +13,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const DARKROOM_CSS = `
-.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-red-ink:#a03227;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
 .artist-darkroom *{box-sizing:border-box}
 .artist-darkroom a{color:inherit;text-decoration:none}
 .artist-darkroom a:focus-visible{outline:2px solid var(--dk-red);outline-offset:5px}
@@ -28,6 +28,12 @@ export const DARKROOM_CSS = `
 .dk-nav a{min-height:32px;display:inline-flex;align-items:center;transition:color .2s}
 .dk-nav a:hover{color:var(--dk-fg)}
 .dk-main{max-width:1240px;margin:auto;padding:0 28px 72px}
+/* 暗房门牌：此前本版式没有 h1，主标题度量直接是 0px，语义上也缺一个一级标题 */
+.dk-hero{margin:26px 0 0}
+.dk-hero-kicker{margin:0;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dk-soft)}
+.dk-hero-name{margin:10px 0 0;font-family:Georgia,serif;font-size:clamp(40px,6.4cqw,78px);line-height:1.02;letter-spacing:-.02em;animation:dk-in .9s cubic-bezier(.22,1,.36,1) both}
+.dk-hero-sub{margin:12px 0 0;font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-muted)}
+@keyframes dk-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* ① 底片段：工序眉标 + 名字直接排在胶条上方（不再有 Georgia 大标题） */
 .dk-stage-label{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:26px 0 10px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dk-soft)}
 .dk-stage-label b{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff}
@@ -73,11 +79,11 @@ export const DARKROOM_CSS = `
 .dk-note:nth-child(odd){--r:1.4deg}
 .dk-note:nth-child(even){--r:-1.2deg}
 .dk-note::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:40px;height:12px;background:rgba(240,228,216,.5);border:1px dashed rgba(44,34,28,.4)}
-.dk-note b{display:block;font-size:12px;letter-spacing:.14em;color:var(--dk-red)}
+.dk-note b{display:block;font-size:12px;letter-spacing:.14em;color:var(--dk-red-ink)}
 .dk-note span{display:block;margin-top:6px;font-size:12.5px;line-height:1.7}
 /* 关于 + 合并成一块贴纸 */
 .dk-note--about{grid-column:1/-1;transform:none;display:grid;gap:8px;font-size:12.5px;line-height:1.9;color:#4a3f36}
-.dk-note--about b{color:var(--dk-red)}
+.dk-note--about b{color:var(--dk-red-ink)}
 .dk-note--about a{color:#2c221c;text-decoration:underline}
 .dk-footer{max-width:1240px;margin:auto;padding:18px 28px;border-top:1px solid var(--dk-line);font-family:ui-monospace,monospace;font-size:10px;color:var(--dk-muted);display:flex;justify-content:space-between;gap:14px}
 @container (max-width:760px){
@@ -137,13 +143,14 @@ export function renderDarkroomBody(data: ArtistSiteData): string {
   return `<div class="site-root artist-darkroom site-darkroom">
 <header class="dk-head"><a class="dk-brand" href="#top">${esc(data.name)}</a><span class="dk-lamp" aria-hidden="true"><i></i>Safelight on</span><nav class="dk-nav" aria-label="作品导航"><a href="#wash">晾干区</a><a href="#records">冲洗记录</a>${mail ? `<a href="mailto:${esc(mail)}">联系</a>` : ''}</nav></header>
 <main id="top" class="dk-main">
-  <div class="dk-stage-label"><span>Frame strip · ${esc(data.title)}</span><b>${esc(data.name)}</b><span>${ordered.length} frames</span></div>
+<header class="dk-hero"><p class="dk-hero-kicker">Prints dried in the dark</p><h1 class="dk-hero-name">${esc(data.name)}</h1><p class="dk-hero-sub">${esc(data.title)}${data.location ? ` · ${esc(data.location)}` : ''}</p></header>
+  <div class="dk-stage-label"><span>Frame strip</span><b>Contact sheet</b><span>${ordered.length} frames</span></div>
   ${filmFrames ? `<section class="dk-film" aria-label="底片条"><div class="dk-film-row">${filmFrames}</div></section>` : ''}
   ${featured && dkCover(featured) ? `<section class="dk-bath" aria-label="主显影帧"><img src="${dkCover(featured)}" alt="${esc(featured.title)}"><div class="dk-bath-cap"><h2>${esc(featured.title)}</h2><p>Developing · ${esc(featured.series)}${featured.year ? ` · ${esc(featured.year)}` : ''}${featured.dimensions ? ` · ${esc(featured.dimensions)}` : ''}</p></div></section>` : ''}
   ${pegs ? `<section id="wash" aria-label="晾干区"><div class="dk-line-rope" aria-hidden="true"></div><div class="dk-peg-row">${pegs}</div></section>` : ''}
   <section id="records" class="dk-noteboard" aria-label="冲洗记录">
     ${batchNotes || ''}
-    <div class="dk-note dk-note--about"><b>Photographer</b><span>${esc(data.bio)}</span><span>${esc(data.location)}${commissionLine}${mail ? ` · <a href="mailto:${esc(mail)}">${esc(mail)}</a>` : ''}</span></div>
+    <div class="dk-note dk-note--about"><b>Statement</b><span>${esc(data.bio)}</span><span>${esc(data.location)}${commissionLine}${mail ? ` · <a href="mailto:${esc(mail)}">${esc(mail)}</a>` : ''}</span></div>
   </section>
 </main>
 <footer class="dk-footer"><span>© ${new Date().getFullYear()} ${esc(data.name)}</span><span>Prints dried in the dark · SiteCraft</span></footer>

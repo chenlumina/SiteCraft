@@ -13,7 +13,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const ATELIER_CSS = `
-.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);overflow-x:clip;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
 .artist-atelier *{box-sizing:border-box}
 .artist-atelier a{color:inherit;text-decoration:none}
 .artist-atelier a:focus-visible{outline:2px solid var(--at-accent);outline-offset:5px}
@@ -30,7 +30,8 @@ export const ATELIER_CSS = `
 .at-title-block{position:static;max-width:1280px;margin:20px auto 0;border:2px solid var(--at-line);display:grid;grid-template-columns:2fr 1fr;background:rgba(14,42,58,.9)}
 .at-title-block .at-cell{padding:14px 20px;border-left:1px solid var(--at-line);min-width:0}
 .at-title-block .at-cell:first-child{border-left:none}
-.at-title-block .at-name{margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.15;overflow-wrap:anywhere}
+.at-title-block .at-name{margin:0;font-family:Georgia,serif;font-size:clamp(34px,4.8cqw,56px);line-height:1.15;overflow-wrap:anywhere;animation:at-in .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes at-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .at-title-block .at-sub{margin:8px 0 0;font-size:11.5px;letter-spacing:.06em;color:var(--at-muted)}
 .at-title-block .at-field{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--at-muted);display:grid;gap:8px}
 .at-title-block .at-field b{color:var(--at-fg);font-weight:600;letter-spacing:.06em;text-transform:none;font-size:12px}
