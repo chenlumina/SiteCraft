@@ -13,7 +13,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const ATELIER_CSS = `
-.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);overflow-x:clip;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);overflow-x:clip;font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
 .artist-atelier *{box-sizing:border-box}
 .artist-atelier a{color:inherit;text-decoration:none}
 .artist-atelier a:focus-visible{outline:2px solid var(--at-accent);outline-offset:5px}

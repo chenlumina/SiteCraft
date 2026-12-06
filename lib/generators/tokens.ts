@@ -23,9 +23,9 @@ import type { TemplateName } from '@/types'
 import type { ArtistTemplateName } from '@/types/artist'
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from './theme-consts'
 
-/** 艺术版式里反复出现的字体栈，抽成常量避免 13 份手抄漂移 */
-const A_SANS = `ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif`
-const A_SERIF = `Georgia,'Times New Roman',serif`
+/** 艺术版式里反复出现的字体栈，抽成常量避免 13 份手抄漂移；名字都写成具名字族 */
+const A_SANS = `'PingFang SC','Hiragino Sans GB','Source Han Sans SC','Noto Sans SC','Microsoft YaHei',sans-serif`
+const A_SERIF = `Georgia,'Songti SC','Source Han Serif SC','Noto Serif SC','SimSun',serif`
 const A_SONG = `"Songti SC","STSong","SimSun",Georgia,serif`
 const A_MONO = `ui-monospace,SFMono-Regular,Menlo,monospace`
 

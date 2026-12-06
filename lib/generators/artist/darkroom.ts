@@ -13,7 +13,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const DARKROOM_CSS = `
-.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-red-ink:#a03227;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-red-ink:#a03227;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
 .artist-darkroom *{box-sizing:border-box}
 .artist-darkroom a{color:inherit;text-decoration:none}
 .artist-darkroom a:focus-visible{outline:2px solid var(--dk-red);outline-offset:5px}

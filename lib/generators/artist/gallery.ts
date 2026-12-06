@@ -8,7 +8,7 @@ import { isValidHexColor } from '@/lib/utils'
 import { groupBySeries } from './series'
 
 export const GALLERY_CSS = `
-.artist-gallery{--ag-bg:#f3f3f0;--ag-fg:#171917;--ag-muted:#666862;--ag-line:rgba(23,25,23,.14);min-height:100%;background:var(--ag-bg);color:var(--ag-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-gallery{--ag-bg:#f3f3f0;--ag-fg:#171917;--ag-muted:#666862;--ag-line:rgba(23,25,23,.14);min-height:100%;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
 .artist-gallery *{box-sizing:border-box}
 .artist-gallery a{color:inherit;text-decoration:none}
 .artist-gallery a:focus-visible{outline:2px solid var(--ag-accent);outline-offset:5px}

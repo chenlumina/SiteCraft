@@ -10,7 +10,7 @@ import { safeImageSource } from './gallery'
 import { groupBySeries } from './series'
 
 export const ALBUM_CSS = `
-.artist-album{--al-bg:#f6f1e7;--al-fg:#2a2620;--al-muted:#6d675e;--al-line:rgba(42,38,32,.16);--al-tape:rgba(240,232,214,.78);min-height:100%;background:var(--al-bg);color:var(--al-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-album{--al-bg:#f6f1e7;--al-fg:#2a2620;--al-muted:#6d675e;--al-line:rgba(42,38,32,.16);--al-tape:rgba(240,232,214,.78);min-height:100%;background:var(--al-bg);color:var(--al-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
 .artist-album *{box-sizing:border-box}
 .artist-album a{color:inherit;text-decoration:none}
 .artist-album a:focus-visible{outline:2px solid var(--al-accent);outline-offset:5px}

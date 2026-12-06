@@ -8,7 +8,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const CARD_CSS = `
-.artist-card{--cd-bg:#f4f2ec;--cd-fg:#1c1e22;--cd-muted:#5f6368;--cd-line:rgba(28,30,34,.16);--cd-accent:#1c1e22;min-height:100%;background:var(--cd-bg);color:var(--cd-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size;display:flex;flex-direction:column}
+.artist-card{--cd-bg:#f4f2ec;--cd-fg:#1c1e22;--cd-muted:#5f6368;--cd-line:rgba(28,30,34,.16);--cd-accent:#1c1e22;min-height:100%;background:var(--cd-bg);color:var(--cd-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size;display:flex;flex-direction:column}
 .artist-card *{box-sizing:border-box}
 .artist-card a{color:inherit;text-decoration:none}
 .artist-card a:focus-visible{outline:2px solid var(--cd-accent);outline-offset:5px}

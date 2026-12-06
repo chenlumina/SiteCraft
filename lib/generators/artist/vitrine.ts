@@ -9,7 +9,7 @@ import { safeImageSource } from './gallery'
 import { groupBySeries } from './series'
 
 export const VITRINE_CSS = `
-.artist-vitrine{--vt-bg:#faf6ef;--vt-fg:#20242c;--vt-muted:#6b7078;--vt-line:rgba(32,36,44,.15);--vt-glass:rgba(255,255,255,.5);min-height:100%;background:var(--vt-bg);color:var(--vt-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;container-type:inline-size}
+.artist-vitrine{--vt-bg:#faf6ef;--vt-fg:#20242c;--vt-muted:#6b7078;--vt-line:rgba(32,36,44,.15);--vt-glass:rgba(255,255,255,.5);min-height:100%;background:var(--vt-bg);color:var(--vt-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
 .artist-vitrine *{box-sizing:border-box}
 .artist-vitrine a{color:inherit;text-decoration:none}
 .artist-vitrine a:focus-visible{outline:2px solid var(--vt-accent);outline-offset:5px}

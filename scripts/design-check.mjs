@@ -89,6 +89,21 @@ for (const { label: tpl, html } of selected) {
   check(tpl, tpl + ' 有 prefers-reduced-motion', /prefers-reduced-motion/.test(css))
   check(tpl, tpl + ' 有 :focus-visible', /:focus-visible/.test(css))
 
+  // 规范 1.3 硬禁令：主字体不得是 Inter / Roboto / Arial / system-ui 这类通用族。
+  // 同时扫 font-family 声明与承载字体的自定义属性（--fb / --font-*），否则改 var 就能绕过。
+  const BANNED_FONT = /^(?:"|')?(inter|roboto|arial|system-ui|ui-sans-serif)\b/i
+  const fontValues = [
+    ...css.matchAll(/font-family:\s*([^;}]+)/g),
+    ...css.matchAll(/--(?:fb|fd|fm|font-[a-z-]+):\s*([^;}]+)/g),
+  ].map((m) => m[1].trim())
+  const bannedFont = fontValues.find((v) => BANNED_FONT.test(v))
+  check(
+    tpl,
+    tpl + ' 未用禁用主字体',
+    !bannedFont,
+    bannedFont ? bannedFont.slice(0, 42) : 'ok（' + fontValues.length + ' 处字体声明）'
+  )
+
   for (const vp of [{ w: 1440, h: 900, tag: 'desktop' }, { w: 390, h: 844, tag: 'mobile' }]) {
     const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, locale: 'zh-CN' })
     const page = await ctx.newPage()
