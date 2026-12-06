@@ -15,6 +15,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type {
   DeviceMode,
+  DisplayFontId,
   Experience,
   Project,
   SiteData,
@@ -59,6 +60,8 @@ interface EditorState {
   setSiteName: (name: string) => void
   updateData: (patch: Partial<SiteData>) => void
   setPrimaryColor: (color: string) => void
+  /** 标题字体档位；'auto' = 随版式 */
+  setFontDisplay: (font: DisplayFontId) => void
   addSkill: () => void
   updateSkill: (id: string, patch: Partial<Omit<Skill, 'id'>>) => void
   removeSkill: (id: string) => void
@@ -106,7 +109,13 @@ export const useEditorStore = create<EditorState>()(
       updateData: (patch) => set((state) => ({ data: { ...state.data, ...patch }, dirty: true })),
       setPrimaryColor: (color) =>
         set((state) => ({
-          data: { ...state.data, theme: { primaryColor: color } },
+          // 必须合并 theme：整对象替换会把 fontDisplay 一起抹掉
+          data: { ...state.data, theme: { ...state.data.theme, primaryColor: color } },
+          dirty: true,
+        })),
+      setFontDisplay: (font) =>
+        set((state) => ({
+          data: { ...state.data, theme: { ...state.data.theme, fontDisplay: font } },
           dirty: true,
         })),
 

@@ -3,6 +3,7 @@ import type { ArtistSiteData } from '@/types/artist'
 import { esc } from '../escape'
 import type { ArtistTemplateName } from '@/types/artist'
 import { ARTIST_BASE_CSS } from './base'
+import { themeFontVars } from '@/lib/design/fonts'
 import { renderGalleryBody, renderGalleryCSS } from './gallery'
 import { renderExhibitionBody, renderExhibitionCSS } from './exhibition'
 import { CONTACT_CSS, renderContactBody } from './contact-sheet'
@@ -24,7 +25,10 @@ export function renderArtistFragment(
   template: ArtistTemplateName = 'gallery'
 ): { css: string; body: string } {
   const fragment = renderTemplateFragment(data, template)
-  return { css: `${ARTIST_BASE_CSS}\n${fragment.css}`, body: fragment.body }
+  // 标题字体覆盖放在片段内：预览与导出都要吃到，否则「所见即所得」不成立
+  const fontVars = themeFontVars(data.theme)
+  const fontRule = fontVars ? `\n.artist-${template}{${fontVars}}` : ''
+  return { css: `${ARTIST_BASE_CSS}\n${fragment.css}${fontRule}`, body: fragment.body }
 }
 
 function renderTemplateFragment(

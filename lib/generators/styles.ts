@@ -10,6 +10,7 @@
 import type { SiteData, TemplateName } from '@/types'
 import { isValidHexColor } from '@/lib/utils'
 import { getTemplate } from '@/lib/templates'
+import { themeFontVars } from '@/lib/design/fonts'
 import { themeVars } from './color'
 import { MINIMAL_CSS } from './layouts/minimal'
 import { TECH_CSS } from './layouts/tech'
@@ -111,5 +112,7 @@ export { DEFAULT_AVATAR_DATA_URI, DEFAULT_AVATAR_PATH } from './theme-consts'
 export function renderSiteCSS(data: SiteData, template: TemplateName): string {
   const meta = getTemplate(template)
   const sp = isValidHexColor(data.theme.primaryColor) ? data.theme.primaryColor : meta.defaultColor
-  return `${BASE_CSS}\n${TEMPLATE_CSS[template]}\n.site-${template}{${themeVars(sp, TEMPLATE_BG[template])}}`
+  // 标题字体覆盖：用户选了具体字族时，再补一条同选择器规则（排在主题变量之后，胜负由后声明决定）
+  const fontVars = themeFontVars(data.theme)
+  return `${BASE_CSS}\n${TEMPLATE_CSS[template]}\n.site-${template}{${themeVars(sp, TEMPLATE_BG[template])}}${fontVars ? `\n.site-${template}{${fontVars}}` : ''}`
 }

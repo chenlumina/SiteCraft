@@ -17,6 +17,7 @@ import { TEMPLATES } from '../lib/templates'
 import { ARTIST_TEMPLATES } from '../lib/artist/artist-templates'
 import { createSampleData } from '../lib/sample-data'
 import { createGallerySampleData } from '../lib/artist/sample-gallery'
+import { siteDataSchema } from '../lib/validators/site-schema'
 
 /** 规范 9.2 必须出现的 token（缺任何一个，工程师就拿不到「单一改点」） */
 const REQUIRED_TOKENS = [
@@ -132,5 +133,43 @@ describe('设计 token：艺术十三套', () => {
       assert.ok(!/font-family:\s*ui-sans-serif/.test(html), `${meta.name} 仍用通用无衬线族作主字体`)
       assert.ok(!/font-family:\s*system-ui/.test(html), `${meta.name} 仍用 system-ui 作主字体`)
     }
+  })
+})
+
+describe('标题字体档位', () => {
+  it('选中字族后同时写入 --fd 与 --font-display', () => {
+    const dev = generateSiteHTML(
+      { ...createSampleData(), theme: { primaryColor: '#7c6cff', fontDisplay: 'kai' } },
+      'minimal'
+    )
+    assert.ok(dev.includes('.site-minimal{--fd:' + '"Kaiti SC"'), '开发版式未写入 --fd')
+    assert.ok(dev.includes('--font-display:' + '"Kaiti SC"'), '未写入 --font-display')
+
+    const base = createGallerySampleData()
+    const art = generateArtistSiteHTML(
+      { ...base, theme: { ...base.theme, fontDisplay: 'song' } },
+      'gallery'
+    )
+    assert.ok(art.includes('.artist-gallery{--fd:' + '"Songti SC"'), '艺术版式未写入覆盖规则')
+  })
+
+  it('auto 档不产生任何覆盖规则', () => {
+    const dev = generateSiteHTML(createSampleData(), 'minimal')
+    assert.equal((dev.match(/\.site-minimal\{--fd:/g) || []).length, 0)
+    const art = generateArtistSiteHTML(createGallerySampleData(), 'gallery')
+    assert.equal((art.match(/\.artist-gallery\{--fd:/g) || []).length, 0)
+  })
+
+  it('schema 接受合法档位、拒绝非法字族', () => {
+    const base = createSampleData()
+    assert.ok(
+      siteDataSchema.safeParse({ ...base, theme: { ...base.theme, fontDisplay: 'kai' } }).success,
+      '合法档位被拒'
+    )
+    assert.ok(
+      !siteDataSchema.safeParse({ ...base, theme: { ...base.theme, fontDisplay: 'comic-sans' } })
+        .success,
+      '非法字族未被拒绝'
+    )
   })
 })

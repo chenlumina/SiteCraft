@@ -17,12 +17,15 @@ import { contrastInk } from '@/lib/generators/color'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { FormSection } from '@/components/editor/form-section'
+import { FontWall } from '@/components/editor/font-wall'
 import { cn } from '@/lib/utils'
 
 export function ThemePanel() {
   const template = useEditorStore((s) => s.template)
   const primaryColor = useEditorStore((s) => s.data.theme.primaryColor)
   const setPrimaryColor = useEditorStore((s) => s.setPrimaryColor)
+  const fontDisplay = useEditorStore((s) => s.data.theme.fontDisplay)
+  const setFontDisplay = useEditorStore((s) => s.setFontDisplay)
   const meta = getTemplate(template)
 
   const [hexDraft, setHexDraft] = useState(primaryColor)
@@ -154,6 +157,13 @@ export function ThemePanel() {
             正文对比度 {contrastRatio}:1（低于 4.8 会自动压暗，避免看不清）
           </div>
         </div>
+      </FormSection>
+
+      <FormSection
+        title="标题字体"
+        description="点一张样卡即改全站标题的排印观点；「随版式」保留该版式自己的选择"
+      >
+        <FontWall value={fontDisplay} onChange={setFontDisplay} />
       </FormSection>
 
       <FormSection

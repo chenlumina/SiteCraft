@@ -39,6 +39,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useArtistEditorStore } from '@/lib/stores/artist-editor-store'
+import { FontWall } from '@/components/editor/font-wall'
 import { useArtistSiteActions } from '@/lib/hooks/use-artist-site-actions'
 import { MAX_ARTWORK_COUNT, MAX_MEDIA_PER_ARTWORK } from '@/lib/validators/artist-schema'
 import { isArtistTemplateName, ARTIST_TEMPLATES } from '@/lib/artist/artist-templates'
@@ -227,6 +228,17 @@ function ArtistEditorInner() {
                   </button>
                 ))}
               </div>
+              <Label className="mt-5 block">标题字体</Label>
+              <div className="mt-2">
+                <FontWall
+                  value={data.theme.fontDisplay}
+                  onChange={(id) =>
+                    useArtistEditorStore
+                      .getState()
+                      .updateData({ theme: { ...data.theme, fontDisplay: id } })
+                  }
+                />
+              </div>
               <Label htmlFor="artist-color">强调色</Label>
               <div className="mt-2 flex items-center gap-3">
                 <input
@@ -237,7 +249,7 @@ function ArtistEditorInner() {
                   onChange={(event) =>
                     useArtistEditorStore
                       .getState()
-                      .updateData({ theme: { primaryColor: event.target.value } })
+                      .updateData({ theme: { ...data.theme, primaryColor: event.target.value } })
                   }
                   className="h-10 w-14 cursor-pointer border bg-background"
                 />
@@ -248,7 +260,7 @@ function ArtistEditorInner() {
                     if (/^#[0-9a-fA-F]{6}$/.test(event.target.value)) {
                       useArtistEditorStore
                         .getState()
-                        .updateData({ theme: { primaryColor: event.target.value } })
+                        .updateData({ theme: { ...data.theme, primaryColor: event.target.value } })
                     }
                   }}
                   className="w-32 font-mono"

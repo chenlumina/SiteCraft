@@ -72,8 +72,16 @@ export interface Experience {
   points?: string[]
 }
 
+/**
+ * 标题字体档位。'auto' = 随版式默认（不覆盖 token），其余是「具名字族」，
+ * 由 lib/design/fonts.ts 映射为 CSS 字体栈。放这里而不是 lib，避免 types 反向依赖。
+ */
+export type DisplayFontId = 'auto' | 'serif-sc' | 'song' | 'kai' | 'sans-cn' | 'mono' | 'georgia'
+
 export interface SiteTheme {
   primaryColor: string
+  /** 缺省 = auto：旧数据与旧快照无需迁移 */
+  fontDisplay?: DisplayFontId
 }
 
 /** 站点全部内容。注意：数组项都带 id，供拖拽排序 / 删除撤销时稳定定位（React key 也用它） */

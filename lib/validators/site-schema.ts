@@ -5,6 +5,12 @@
  * 上限常量（MAX_*）同时被编辑器 UI 用来禁用「添加」按钮。
  */
 import { z } from 'zod'
+import type { DisplayFontId } from '@/types'
+import { FONT_CHOICES } from '@/lib/design/fonts'
+
+/** 标题字体白名单：从字体表派生，避免与 UI 两处漂移 */
+const DISPLAY_FONT_IDS = FONT_CHOICES.map((c) => c.id) as [DisplayFontId, ...DisplayFontId[]]
+const displayFontSchema = z.enum(DISPLAY_FONT_IDS)
 
 export const MAX_SKILL_COUNT = 24
 export const MAX_PROJECT_COUNT = 16
@@ -92,7 +98,11 @@ export const siteDataSchema = z.object({
   experience: z
     .array(experienceSchema)
     .max(MAX_EXPERIENCE_COUNT, `最多 ${MAX_EXPERIENCE_COUNT} 段经历`),
-  theme: z.object({ primaryColor: hexColor }),
+  theme: z.object({
+    primaryColor: hexColor,
+    // 标题字体档位：缺省 = auto（随版式）。白名单从字体表派生，避免两处漂移
+    fontDisplay: displayFontSchema.optional(),
+  }),
 })
 
 /** 资料区子集：编辑器「资料」Tab 的 RHF 表单只校验这些字段，避免整份 SiteData 参与表单状态 */

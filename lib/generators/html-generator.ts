@@ -45,7 +45,11 @@ export function generateSiteHTML(data: SiteData, template: TemplateName): string
     ? data.theme.primaryColor
     : getTemplate(template).defaultColor
   // token 段在前、bridge 段在后：bridge 必须压过版式里的字面量声明
-  const styled = withDesignTokens(css, devDesignTokens(template, sp), devTokenBridge(template, sp))
+  const styled = withDesignTokens(
+    css,
+    devDesignTokens(template, sp, data.theme.fontDisplay),
+    devTokenBridge(template, sp)
+  )
   const title = `${esc(data.name)} · ${esc(data.title)}`
   const description = esc(data.bio.trim() || `${data.name} 的个人官网`)
   const favicon =

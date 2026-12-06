@@ -21,6 +21,8 @@
  */
 import type { TemplateName } from '@/types'
 import type { ArtistTemplateName } from '@/types/artist'
+import type { DisplayFontId } from '@/types'
+import { fontStack } from '@/lib/design/fonts'
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from './theme-consts'
 
 /** 艺术版式里反复出现的字体栈，抽成常量避免 13 份手抄漂移；名字都写成具名字族 */
@@ -576,7 +578,7 @@ export const ARTIST_TOKENS: Record<ArtistTemplateName, TemplateTokenSpec> = {
 }
 
 /** 解析出带强调色的 token 组：强调色由调用方传入（主题色 / 版式默认色） */
-function resolve(spec: TemplateTokenSpec, accent: string): DesignTokens {
+function resolve(spec: TemplateTokenSpec, accent: string, displayStack = ''): DesignTokens {
   return {
     bg: spec.bg,
     surface: spec.surface,
@@ -584,19 +586,31 @@ function resolve(spec: TemplateTokenSpec, accent: string): DesignTokens {
     muted: spec.muted,
     border: spec.border,
     accent: accent || spec.accent || spec.text,
-    fontDisplay: spec.fontDisplay,
+    fontDisplay: displayStack || spec.fontDisplay,
     fontBody: spec.fontBody,
     fontMono: spec.fontMono,
     scheme: spec.scheme,
   }
 }
 
-export function devDesignTokens(template: TemplateName, accent: string): DesignTokens {
-  return resolve(DEV_TOKENS[template], accent)
+export function devDesignTokens(
+  template: TemplateName,
+  accent: string,
+  fontDisplay?: DisplayFontId
+): DesignTokens {
+  return resolve(DEV_TOKENS[template], accent, fontStack(fontDisplay))
 }
 
-export function artistDesignTokens(template: ArtistTemplateName, accent?: string): DesignTokens {
-  return resolve(ARTIST_TOKENS[template], accent ?? ARTIST_TOKENS[template].accent)
+export function artistDesignTokens(
+  template: ArtistTemplateName,
+  accent?: string,
+  fontDisplay?: DisplayFontId
+): DesignTokens {
+  return resolve(
+    ARTIST_TOKENS[template],
+    accent ?? ARTIST_TOKENS[template].accent,
+    fontStack(fontDisplay)
+  )
 }
 
 /**
