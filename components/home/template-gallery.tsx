@@ -23,7 +23,6 @@ import dynamic from 'next/dynamic'
 import type { ArtistTemplateName } from '@/types/artist'
 import { TEMPLATES } from '@/lib/templates'
 import { SiteFrame } from '@/components/templates/site-frame'
-import { Button } from '@/components/ui/button'
 import { cn, cnNumber } from '@/lib/utils'
 import { useReveal } from '@/lib/hooks/use-reveal'
 
@@ -321,17 +320,8 @@ export function TemplateGallery({
               </span>
             </div>
           </div>
-          <Button asChild size="lg" className="mt-5 w-full gap-2">
-            <Link
-              href={
-                isArtist ? `/artist-editor?template=${meta.name}` : `/editor?template=${meta.name}`
-              }
-            >
-              {isArtist ? '用这套布置作品集' : '用这套开始'} <ArrowRight />
-            </Link>
-          </Button>
-          <p className={cn('mt-3 text-center font-mono text-[11px]', tone.subtle)}>
-            悬停 / 聚焦 / 点按索引即可换张
+          <p className={cn('mt-3 font-mono text-[11px] tracking-[0.06em]', tone.subtle)}>
+            悬停或点索引换样张，行尾箭头进编辑器。
           </p>
         </div>
 
@@ -340,7 +330,11 @@ export function TemplateGallery({
           {items.map((t, index) => {
             const isActive = index === current
             return (
-              <li key={t.name} className="reveal" style={{ transitionDelay: `${index * 45}ms` }}>
+              <li
+                key={t.name}
+                className="group/row reveal relative"
+                style={{ transitionDelay: `${index * 45}ms` }}
+              >
                 <button
                   type="button"
                   data-template-row
@@ -349,7 +343,7 @@ export function TemplateGallery({
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   className={cn(
-                    'group grid w-full grid-cols-[2.2rem_1fr_auto] items-center gap-x-3 border-b px-2 py-3 text-left transition-all duration-200 sm:grid-cols-[2.2rem_1.2fr_1fr_auto]',
+                    'group grid w-full grid-cols-[2.2rem_1fr_auto] items-center gap-x-3 border-b px-2 py-3 pr-12 text-left transition-all duration-200 sm:grid-cols-[2.2rem_1.2fr_1fr_auto]',
                     tone.border,
                     isActive ? tone.activeBg : tone.hoverBg
                   )}
@@ -391,16 +385,28 @@ export function TemplateGallery({
                     >
                       {t.mood === 'dark' ? 'Dark' : 'Light'}
                     </span>
-                    <ArrowRight
-                      className={cn(
-                        'h-3.5 w-3.5 transition-all duration-200',
-                        isActive
-                          ? cn(tone.accent, 'translate-x-0 opacity-100')
-                          : '-translate-x-1 opacity-0'
-                      )}
-                    />
                   </span>
                 </button>
+                {/* 行尾箭头是真正的入口：点它直接带着这套版式进编辑器；
+                    行本身仍只负责换样张，两个动作不再共用一个不可点的装饰箭头 */}
+                <Link
+                  href={
+                    isArtist ? `/artist-editor?template=${t.name}` : `/editor?template=${t.name}`
+                  }
+                  aria-label={`用「${t.displayName}」这套版式进入编辑器`}
+                  className={cn(
+                    'absolute right-1.5 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-sm border transition-all duration-200',
+                    tone.borderStrong,
+                    isActive
+                      ? cn(tone.accent, 'opacity-100')
+                      : cn(
+                          tone.muted,
+                          'opacity-60 focus-visible:opacity-100 group-hover/row:opacity-100'
+                        )
+                  )}
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </li>
             )
           })}
