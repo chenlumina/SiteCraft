@@ -13,13 +13,13 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const DARKROOM_CSS = `
-.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-red-ink:#a03227;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
+.artist-darkroom{--dk-bg:#170c0c;--dk-panel:#211312;--dk-fg:#f0e4d8;--dk-muted:#b39a8a;--dk-red:#e8524a;--dk-red-ink:#a03227;--dk-soft:#ff9c96;--dk-line:rgba(240,228,216,.14);min-height:100%;background:var(--dk-bg);color:var(--dk-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei","Droid Sans Fallback",sans-serif);container-type:inline-size}
 .artist-darkroom *{box-sizing:border-box}
 .artist-darkroom a{color:inherit;text-decoration:none}
 .artist-darkroom a:focus-visible{outline:2px solid var(--dk-red);outline-offset:5px}
 /* —— 头部：最小化，流水线不设大 hero —— */
 .dk-head{max-width:1240px;margin:auto;min-height:68px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--dk-line)}
-.dk-brand{font-family:Georgia,serif;font-weight:700;font-size:18px}
+.dk-brand{font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:18px}
 .dk-lamp{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dk-muted)}
 .dk-lamp i{width:9px;height:9px;border-radius:50%;background:var(--dk-red);box-shadow:0 0 10px 2px rgba(232,82,74,.65);animation:dk-breathe 3.2s ease-in-out infinite}
 @keyframes dk-breathe{0%,100%{opacity:.55}50%{opacity:1}}
@@ -31,12 +31,12 @@ export const DARKROOM_CSS = `
 /* 暗房门牌：此前本版式没有 h1，主标题度量直接是 0px，语义上也缺一个一级标题 */
 .dk-hero{margin:26px 0 0}
 .dk-hero-kicker{margin:0;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dk-soft)}
-.dk-hero-name{margin:10px 0 0;font-family:Georgia,serif;font-size:clamp(40px,6.4cqw,78px);line-height:1.02;letter-spacing:-.02em;animation:dk-in .9s cubic-bezier(.22,1,.36,1) both}
+.dk-hero-name{margin:10px 0 0;font-family:var(--font-display,Georgia,serif);font-size:clamp(40px,6.4cqw,78px);line-height:1.02;letter-spacing:-.02em;animation:dk-in .9s cubic-bezier(.22,1,.36,1) both}
 .dk-hero-sub{margin:12px 0 0;font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-muted)}
 @keyframes dk-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* ① 底片段：工序眉标 + 名字直接排在胶条上方（不再有 Georgia 大标题） */
 .dk-stage-label{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:26px 0 10px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dk-soft)}
-.dk-stage-label b{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff}
+.dk-stage-label b{font-family:var(--font-display,Georgia,serif);font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff}
 .dk-film{background:#0d0707;border:1px solid var(--dk-line);border-radius:6px;padding:16px 0 14px}
 .dk-film-row{display:flex;gap:10px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:thin}
 .dk-frame{position:relative;flex:0 0 auto;width:198px}
@@ -54,7 +54,7 @@ export const DARKROOM_CSS = `
 @keyframes dk-develop{from{opacity:.12;filter:saturate(0) contrast(1.3) brightness(.6)}to{opacity:1;filter:saturate(.85) contrast(1.06)}}
 @media (prefers-reduced-motion:reduce){.dk-bath img{animation:none}}
 .dk-bath-cap{margin-top:16px;display:flex;justify-content:space-between;gap:18px;align-items:baseline;flex-wrap:wrap}
-.dk-bath-cap h2{margin:0;font-family:Georgia,serif;font-size:24px;overflow-wrap:anywhere}
+.dk-bath-cap h2{margin:0;font-family:var(--font-display,Georgia,serif);font-size:24px;overflow-wrap:anywhere}
 .dk-bath-cap p{margin:0;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-soft)}
 /* ③ 晾干段：晾衣绳斜挂，高低错落——非网格 */
 .dk-line-rope{margin:0 0 8px;height:2px;background:linear-gradient(90deg,transparent,rgba(240,228,216,.35) 8%,rgba(240,228,216,.35) 92%,transparent)}
@@ -72,7 +72,7 @@ export const DARKROOM_CSS = `
 /* 晾干段：竖构图相纸，宽高比自适应原图（cover 对竖画裁头顶，这里让纸张高度跟图走） */
 .dk-peg img{display:block;width:100%;aspect-ratio:auto;max-height:76cqw;object-fit:cover;object-position:center 15%;background:#241614;filter:saturate(.8);border:6px solid #fffdf5;border-bottom-width:10px}
 .dk-peg-cap{margin-top:10px;font-size:11.5px;line-height:1.7;color:var(--dk-muted)}
-.dk-peg-cap b{display:block;font-family:Georgia,serif;font-size:14.5px;font-weight:400;color:var(--dk-fg)}
+.dk-peg-cap b{display:block;font-family:var(--font-display,Georgia,serif);font-size:14.5px;font-weight:400;color:var(--dk-fg)}
 /* ④ 冲洗记录：药水批号手写贴纸，散贴非列表 */
 .dk-noteboard{margin-top:84px;padding-top:26px;border-top:1px dashed var(--dk-line);display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}
 .dk-note{background:#f0e4d8;color:#2c221c;padding:14px 16px 12px;font-family:ui-monospace,monospace;box-shadow:0 5px 14px rgba(0,0,0,.45);position:relative;transform:rotate(var(--r,0deg))}

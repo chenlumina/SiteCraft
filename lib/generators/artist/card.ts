@@ -8,12 +8,12 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const CARD_CSS = `
-.artist-card{--cd-bg:#f4f2ec;--cd-fg:#1c1e22;--cd-muted:#5f6368;--cd-line:rgba(28,30,34,.16);--cd-accent:#1c1e22;min-height:100%;background:var(--cd-bg);color:var(--cd-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size;display:flex;flex-direction:column}
+.artist-card{--cd-bg:#f4f2ec;--cd-fg:#1c1e22;--cd-muted:#5f6368;--cd-line:rgba(28,30,34,.16);--cd-accent:#1c1e22;min-height:100%;background:var(--cd-bg);color:var(--cd-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei","Droid Sans Fallback",sans-serif);container-type:inline-size;display:flex;flex-direction:column}
 .artist-card *{box-sizing:border-box}
 .artist-card a{color:inherit;text-decoration:none}
 .artist-card a:focus-visible{outline:2px solid var(--cd-accent);outline-offset:5px}
 .cd-head{max-width:980px;width:100%;margin:auto;min-height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.cd-brand{font-family:Georgia,serif;font-weight:700;font-size:17px}
+.cd-brand{font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:17px}
 .cd-nav{display:flex;gap:18px;font-size:11.5px;color:var(--cd-muted)}
 .cd-nav a{min-height:32px;display:inline-flex;align-items:center;transition:color .2s}
 .cd-nav a:hover{color:var(--cd-fg)}
@@ -23,7 +23,7 @@ export const CARD_CSS = `
 .cd-side{padding:44px 42px;display:flex;flex-direction:column;min-width:0}
 .cd-kicker{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cd-muted)}
 @keyframes cd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.cd-name{margin:18px 0 0;font-family:Georgia,serif;font-size:clamp(44px,7cqw,84px);line-height:1.04;letter-spacing:-.02em;overflow-wrap:anywhere;animation:cd-rise .7s cubic-bezier(.3,1.1,.64,1) both}
+.cd-name{margin:18px 0 0;font-family:var(--font-display,Georgia,serif);font-size:clamp(44px,7cqw,84px);line-height:1.04;letter-spacing:-.02em;overflow-wrap:anywhere;animation:cd-rise .7s cubic-bezier(.3,1.1,.64,1) both}
 .cd-title{margin:14px 0 0;font-size:15px;letter-spacing:.06em;color:var(--cd-muted)}
 .cd-rule{margin:26px 0 0;height:1px;background:var(--cd-line)}
 .cd-bio{margin:22px 0 0;font-size:13px;line-height:2;color:var(--cd-muted);max-width:52ch}
@@ -31,7 +31,7 @@ export const CARD_CSS = `
 .cd-visual{border-left:1px solid var(--cd-line);display:flex;flex-direction:column;min-width:0}
 .cd-visual img{display:block;width:100%;flex:1;min-height:0;object-fit:contain;object-position:center 20%;background:#eae6db}
 .cd-visual-cap{padding:16px 20px;border-top:1px solid var(--cd-line)}
-.cd-visual-cap b{display:block;font-family:Georgia,serif;font-size:16px;font-weight:400}
+.cd-visual-cap b{display:block;font-family:var(--font-display,Georgia,serif);font-size:16px;font-weight:400}
 .cd-visual-cap p{margin:5px 0 0;font-size:11px;color:var(--cd-muted);letter-spacing:.04em}
 .cd-contact{margin-top:auto;padding-top:26px;display:grid;gap:8px;font-family:ui-monospace,monospace;font-size:11.5px;color:var(--cd-muted)}
 .cd-contact b{color:var(--cd-fg);font-weight:600}
@@ -40,7 +40,7 @@ export const CARD_CSS = `
 .cd-back{width:min(880px,100%);margin:18px auto 0;background:#fffdf8;border:1px solid var(--cd-line);box-shadow:0 16px 40px rgba(28,30,34,.1)}
 .cd-back details{border-bottom:1px solid var(--cd-line)}
 .cd-back details:last-child{border-bottom:none}
-.cd-back summary{list-style:none;cursor:pointer;padding:18px 42px;font-family:Georgia,serif;font-size:16px;display:flex;justify-content:space-between;align-items:center;min-height:24px}
+.cd-back summary{list-style:none;cursor:pointer;padding:18px 42px;font-family:var(--font-display,Georgia,serif);font-size:16px;display:flex;justify-content:space-between;align-items:center;min-height:24px}
 .cd-back summary::-webkit-details-marker{display:none}
 .cd-back summary::after{content:"+";font-family:ui-monospace,monospace;color:var(--cd-muted);font-size:15px}
 .cd-back details[open] summary::after{content:"–"}
@@ -49,7 +49,7 @@ export const CARD_CSS = `
 .cd-works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .cd-work{margin:0;min-width:0}
 .cd-work img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;background:#eae6db}
-.cd-work b{display:block;margin-top:8px;font-family:Georgia,serif;font-size:13.5px;font-weight:400;overflow-wrap:anywhere}
+.cd-work b{display:block;margin-top:8px;font-family:var(--font-display,Georgia,serif);font-size:13.5px;font-weight:400;overflow-wrap:anywhere}
 .cd-work p{margin:4px 0 0;font-size:10.5px;line-height:1.7;color:var(--cd-muted)}
 .cd-ex-list{list-style:none;margin:0;padding:0}
 .cd-ex-list li{display:grid;grid-template-columns:54px 48px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--cd-line)}

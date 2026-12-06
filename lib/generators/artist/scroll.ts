@@ -17,14 +17,14 @@ import {
 
 export const SCROLL_CSS = `
 .artist-scroll{--sc-bg:#f7f5ef;--sc-ink:#191714;--sc-mute:#6f6a5f;--sc-line:rgba(25,23,20,.14);--sc-mark:#a8461f;
-  background:var(--sc-bg);color:var(--sc-ink);font-family:Georgia,'Times New Roman',serif;container-type:inline-size;min-height:100%}
+  background:var(--sc-bg);color:var(--sc-ink);font-family:var(--font-body,Georgia,'Times New Roman',serif);container-type:inline-size;min-height:100%}
 .artist-scroll *{box-sizing:border-box}
 .artist-scroll a{color:inherit;text-decoration:none;transition:color .2s ease}
 .artist-scroll a:hover{color:var(--sc-mark)}
 .artist-scroll :where(a,button):focus-visible{outline:2px solid var(--sc-ink);outline-offset:3px}
 .sc-wrap{max-width:960px;margin:0 auto;padding:clamp(26px,5vw,64px) clamp(16px,4vw,40px) 48px;position:relative}
 .sc-head{padding-bottom:26px;border-bottom:1px solid var(--sc-line)}
-.sc-kicker{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sc-mute)}
+.sc-kicker{margin:0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sc-mute)}
 @keyframes sc-unroll{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .sc-title{margin:12px 0 0;font-weight:400;font-size:clamp(44px,7vw,72px);line-height:1.02;letter-spacing:-.015em;animation:sc-unroll .85s cubic-bezier(.3,1.1,.64,1) both}
 .sc-lead{margin:16px 0 0;max-width:56ch;font-size:15.5px;line-height:1.9;color:var(--sc-mute)}
@@ -34,8 +34,8 @@ export const SCROLL_CSS = `
 .sc-mark{position:relative;padding-top:6px}
 .sc-mark::before{content:'';position:absolute;left:64px;top:0;bottom:-100%;width:1px;background:var(--sc-line)}
 .sc-piece:last-child .sc-mark::before{bottom:0}
-.sc-year{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;color:var(--sc-mark)}
-.sc-no{display:block;margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:var(--sc-mute)}
+.sc-year{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.1em;color:var(--sc-mark)}
+.sc-no{display:block;margin-top:4px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;color:var(--sc-mute)}
 .sc-body{min-width:0}
 .sc-plate{margin:0 0 16px;background:#fff;padding:10px;border:1px solid var(--sc-line)}
 .sc-plate img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
@@ -48,7 +48,7 @@ export const SCROLL_CSS = `
 .sc-sect h2{margin:0 0 12px;font-weight:400;font-size:22px}
 .sc-cv{list-style:none;margin:0;padding:0;font-size:13px}
 .sc-cv li{display:grid;grid-template-columns:58px 46px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--sc-line)}
-.cv-year{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sc-mark)}
+.cv-year{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--sc-mark)}
 .cv-role,.cv-show{color:var(--sc-mute)}
 .sc-cm-list{margin:0;display:grid;gap:8px;font-size:13.5px}
 .sc-cm-list > div{display:grid;grid-template-columns:52px 1fr;gap:12px}
@@ -57,7 +57,7 @@ export const SCROLL_CSS = `
 .sc-cm-state{margin:12px 0 0;font-size:12px;color:var(--sc-mark)}
 .sc-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sc-mark);margin-right:7px}
 .mail-cta{display:inline-flex;align-items:center;min-height:24px;margin-top:12px;font-size:13px;border-bottom:1px solid var(--sc-mark)}
-.sc-foot{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sc-mute)}
+.sc-foot{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sc-mute)}
 @container (max-width:560px){.sc-piece{grid-template-columns:1fr}.sc-mark{display:flex;gap:10px;align-items:baseline}.sc-mark::before{display:none}.sc-no{margin-top:0}.sc-cv li{grid-template-columns:52px 1fr}.cv-role{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.sc-title{animation:none}.sc-plate img{transition:none}.sc-piece:hover .sc-plate img{transform:none}}
 `

@@ -24,9 +24,9 @@ import type { ArtistTemplateName } from '@/types/artist'
 import { FONT_MONO, FONT_SANS, FONT_SERIF } from './theme-consts'
 
 /** 艺术版式里反复出现的字体栈，抽成常量避免 13 份手抄漂移；名字都写成具名字族 */
-const A_SANS = `'PingFang SC','Hiragino Sans GB','Source Han Sans SC','Noto Sans SC','Microsoft YaHei',sans-serif`
-const A_SERIF = `Georgia,'Songti SC','Source Han Serif SC','Noto Serif SC','SimSun',serif`
-const A_SONG = `"Songti SC","STSong","SimSun",Georgia,serif`
+const A_SANS = `'PingFang SC','Hiragino Sans GB','Source Han Sans SC','Noto Sans SC','Noto Sans CJK SC','WenQuanYi Micro Hei','Microsoft YaHei','Droid Sans Fallback',sans-serif`
+const A_SERIF = `Georgia,'Songti SC','Source Han Serif SC','Noto Serif SC','Noto Serif CJK SC','SimSun',serif`
+const A_SONG = `"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif`
 const A_MONO = `ui-monospace,SFMono-Regular,Menlo,monospace`
 
 export type TokenScheme = 'light' | 'dark'

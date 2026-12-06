@@ -17,7 +17,7 @@ import {
 
 export const CONTACT_CSS = `
 .artist-contact{--cs-bg:#12110f;--cs-ink:#f2efe8;--cs-mute:#9a948a;--cs-line:rgba(242,239,232,.16);--cs-accent:#d8ff3e;
-  background:var(--cs-bg);color:var(--cs-ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:var(--cs-bg);color:var(--cs-ink);font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);
   container-type:inline-size;min-height:100%}
 .artist-contact *{box-sizing:border-box}
 .artist-contact a{color:inherit;text-decoration:none;transition:color .2s ease,opacity .2s ease}
@@ -27,8 +27,8 @@ export const CONTACT_CSS = `
 .cs-head{border-bottom:1px solid var(--cs-line);padding-bottom:18px}
 .cs-kicker{margin:0;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cs-mute)}
 @keyframes cs-draw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.cs-title{margin:12px 0 0;font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,7vw,74px);line-height:1;letter-spacing:-.02em;animation:cs-draw .8s cubic-bezier(.3,1.1,.64,1) both}
-.cs-lead{margin:14px 0 0;max-width:58ch;font-family:Georgia,serif;font-size:15.5px;line-height:1.8;color:var(--cs-mute)}
+.cs-title{margin:12px 0 0;font-family:var(--font-display,Georgia,serif);font-weight:400;font-size:clamp(44px,7vw,74px);line-height:1;letter-spacing:-.02em;animation:cs-draw .8s cubic-bezier(.3,1.1,.64,1) both}
+.cs-lead{margin:14px 0 0;max-width:58ch;font-family:var(--font-display,Georgia,serif);font-size:15.5px;line-height:1.8;color:var(--cs-mute)}
 .cs-strip{list-style:none;margin:clamp(20px,4vw,34px) 0 0;padding:14px 0;display:grid;gap:2px;
   grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
   background:repeating-linear-gradient(90deg,var(--cs-line) 0 6px,transparent 6px 18px) top/100% 10px no-repeat,
@@ -42,7 +42,7 @@ export const CONTACT_CSS = `
 .cs-no{color:var(--cs-accent);font-weight:700}
 .cs-cap b{color:var(--cs-ink);font-weight:500}
 .cs-sect{margin-top:clamp(32px,6vw,60px);border-top:1px solid var(--cs-line);padding-top:20px}
-.cs-sect h2{margin:0 0 12px;font-family:Georgia,serif;font-weight:400;font-size:22px}
+.cs-sect h2{margin:0 0 12px;font-family:var(--font-display,Georgia,serif);font-weight:400;font-size:22px}
 .cs-cv{list-style:none;margin:0;padding:0;font-size:12.5px}
 .cs-cv li{display:grid;grid-template-columns:58px 52px 1fr;gap:12px;padding:7px 0;border-bottom:1px dashed var(--cs-line)}
 .cv-year{color:var(--cs-accent)}

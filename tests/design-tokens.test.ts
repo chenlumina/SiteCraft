@@ -121,4 +121,16 @@ describe('设计 token：艺术十三套', () => {
     assert.ok(dark.includes('color-scheme:dark'), '深色版式未声明 color-scheme')
     assert.ok(light.includes('color-scheme:light'), '浅色版式未声明 color-scheme')
   })
+
+  it('字体全部走 token：标题不硬编码 Georgia，正文不硬编码系统族', () => {
+    const data = createGallerySampleData()
+    for (const meta of ARTIST_TEMPLATES) {
+      const html = generateArtistSiteHTML(data, meta.name)
+      assert.ok(!html.includes('font-family:Georgia,serif'), `${meta.name} 标题仍硬编码 Georgia`)
+      // contact 的正文本来就是等宽体，所以正文槽要么是 --font-body、要么是 --font-mono
+      assert.ok(/var\(--font-(body|mono)/.test(html), `${meta.name} 正文未接入字体 token`)
+      assert.ok(!/font-family:\s*ui-sans-serif/.test(html), `${meta.name} 仍用通用无衬线族作主字体`)
+      assert.ok(!/font-family:\s*system-ui/.test(html), `${meta.name} 仍用 system-ui 作主字体`)
+    }
+  })
 })

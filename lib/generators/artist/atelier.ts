@@ -13,7 +13,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const ATELIER_CSS = `
-.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);overflow-x:clip;font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
+.artist-atelier{--at-bg:#0e2a3a;--at-line:rgba(226,240,248,.22);--at-line-soft:rgba(226,240,248,.1);--at-fg:#e6f0f6;--at-muted:#9db8c6;--at-accent:#ffd166;min-height:100%;background:var(--at-bg);color:var(--at-fg);overflow-x:clip;font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei","Droid Sans Fallback",sans-serif);container-type:inline-size}
 .artist-atelier *{box-sizing:border-box}
 .artist-atelier a{color:inherit;text-decoration:none}
 .artist-atelier a:focus-visible{outline:2px solid var(--at-accent);outline-offset:5px}
@@ -30,7 +30,7 @@ export const ATELIER_CSS = `
 .at-title-block{position:static;max-width:1280px;margin:20px auto 0;border:2px solid var(--at-line);display:grid;grid-template-columns:2fr 1fr;background:rgba(14,42,58,.9)}
 .at-title-block .at-cell{padding:14px 20px;border-left:1px solid var(--at-line);min-width:0}
 .at-title-block .at-cell:first-child{border-left:none}
-.at-title-block .at-name{margin:0;font-family:Georgia,serif;font-size:clamp(34px,4.8cqw,56px);line-height:1.15;overflow-wrap:anywhere;animation:at-in .85s cubic-bezier(.22,1,.36,1) both}
+.at-title-block .at-name{margin:0;font-family:var(--font-display,Georgia,serif);font-size:clamp(34px,4.8cqw,56px);line-height:1.15;overflow-wrap:anywhere;animation:at-in .85s cubic-bezier(.22,1,.36,1) both}
 @keyframes at-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .at-title-block .at-sub{margin:8px 0 0;font-size:11.5px;letter-spacing:.06em;color:var(--at-muted)}
 .at-title-block .at-field{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--at-muted);display:grid;gap:8px}
@@ -42,7 +42,7 @@ export const ATELIER_CSS = `
 .at-plate img{display:block;background:rgba(230,240,246,.06);border:8px solid #e6f0f6;box-shadow:0 16px 34px rgba(2,12,20,.5)}
 .at-plate:hover,.at-plate:focus-within{z-index:9;transform:translateY(-8px) rotate(0deg)!important}
 .at-plate figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
-.at-plate figcaption b{font-family:Georgia,serif;font-size:16.5px;font-weight:400;overflow-wrap:anywhere}
+.at-plate figcaption b{font-family:var(--font-display,Georgia,serif);font-size:16.5px;font-weight:400;overflow-wrap:anywhere}
 .at-plate figcaption span{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--at-muted)}
 /* 散落布局：桌面用绝对位移错开（桌面端 2 列错落，容器化） */
 .at-desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 44px}
@@ -68,7 +68,7 @@ export const ATELIER_CSS = `
 .at-signoff caption{caption-side:top;text-align:left;padding:12px 20px 0;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--at-muted)}
 .at-sign-col{padding:20px;min-width:0}
 .at-sign-col+.at-sign-col{border-left:1px solid var(--at-line)}
-.at-sign-col h2{margin:0 0 14px;font-family:Georgia,serif;font-size:19px;font-weight:400;letter-spacing:.04em}
+.at-sign-col h2{margin:0 0 14px;font-family:var(--font-display,Georgia,serif);font-size:19px;font-weight:400;letter-spacing:.04em}
 .at-sign-table{width:100%;border-collapse:collapse;font-size:12px}
 .at-sign-table th,.at-sign-table td{border:1px solid var(--at-line);padding:7px 10px;text-align:left;vertical-align:top}
 .at-sign-table th{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--at-muted);background:rgba(226,240,248,.05);font-weight:400}
@@ -132,7 +132,7 @@ export function renderAtelierBody(data: ArtistSiteData): string {
 
   return `<div class="site-root artist-atelier site-atelier">
 <nav aria-label="主导航" style="max-width:1280px;margin:20px auto 0;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-  <a href="#top" style="font-family:Georgia,serif;font-weight:700;font-size:18px">${esc(data.name)}</a>
+  <a href="#top" style="font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:18px">${esc(data.name)}</a>
   <span style="display:flex;gap:18px;font-size:12px;color:var(--at-muted)"><a href="#desk" style="min-height:32px;display:inline-flex;align-items:center">图版桌</a><a href="#signoff" style="min-height:32px;display:inline-flex;align-items:center">会签栏</a>${mail ? `<a href="mailto:${esc(mail)}" style="min-height:32px;display:inline-flex;align-items:center">致函</a>` : ''}</span>
 </nav>
 <div class="at-sheet-frame" id="top">

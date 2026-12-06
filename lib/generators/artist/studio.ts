@@ -17,7 +17,7 @@ import {
 
 export const STUDIO_CSS = `
 .artist-studio{--st-bg:#efece4;--st-card:#fbf9f3;--st-ink:#1d1b17;--st-mute:#6d675c;--st-line:rgba(29,27,23,.14);--st-tape:rgba(226,214,180,.75);
-  background:var(--st-bg);color:var(--st-ink);font-family:Georgia,'Times New Roman',serif;container-type:inline-size;min-height:100%}
+  background:var(--st-bg);color:var(--st-ink);font-family:var(--font-body,Georgia,'Times New Roman',serif);container-type:inline-size;min-height:100%}
 .artist-studio *{box-sizing:border-box}
 .artist-studio a{color:inherit;text-decoration:none;transition:opacity .2s ease,color .2s ease}
 .artist-studio a:hover{opacity:.62}
@@ -30,13 +30,13 @@ export const STUDIO_CSS = `
   border-left:1px solid rgba(0,0,0,.05);border-right:1px solid rgba(0,0,0,.05)}
 .st-card::before{left:14px;transform:rotate(-3.5deg)}
 .st-card::after{right:14px;transform:rotate(4deg)}
-.st-kicker{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--st-mute)}
+.st-kicker{margin:0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--st-mute)}
 @keyframes st-lay{from{opacity:0;transform:translateY(10px) rotate(-.4deg)}to{opacity:1;transform:rotate(-.4deg)}}
 .st-title{margin:10px 0 0;font-weight:400;font-size:clamp(34px,3.8vw,46px);line-height:1.05;letter-spacing:-.01em;animation:st-lay .75s cubic-bezier(.3,1.1,.64,1) both}
 .st-role{margin:8px 0 0;font-style:italic;color:var(--st-mute);font-size:14px}
 .st-facts{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--st-line);display:grid;gap:8px;font-size:12.5px}
 .st-facts > div{display:grid;grid-template-columns:52px 1fr;gap:10px}
-.st-facts dt{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--st-mute)}
+.st-facts dt{margin:0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--st-mute)}
 .st-facts dd{margin:0;line-height:1.6}
 .st-cm-state{margin:14px 0 0;font-size:12px;color:#3c6b4a}
 .st-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3c6b4a;margin-right:7px}
@@ -54,7 +54,7 @@ export const STUDIO_CSS = `
 .st-work:hover .st-plate img{transform:scale(1.02)}
 .st-blank{display:grid;place-items:center;height:200px;font-size:11px;letter-spacing:.2em;color:var(--st-mute)}
 .st-note{margin:0}
-.st-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.18em;color:var(--st-mute)}
+.st-no{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10.5px;letter-spacing:.18em;color:var(--st-mute)}
 .st-note h2{margin:8px 0 0;font-weight:400;font-size:21px;line-height:1.3}
 .st-meta{margin:8px 0 0;font-size:12px;color:var(--st-mute);line-height:1.7}
 .st-desc{margin:12px 0 0;font-size:13.5px;line-height:1.85;color:var(--st-mute)}
@@ -62,9 +62,9 @@ export const STUDIO_CSS = `
 .st-sect h2{margin:0 0 10px;font-weight:400;font-size:20px}
 .st-cv{list-style:none;margin:0;padding:0;font-size:13px}
 .st-cv li{display:grid;grid-template-columns:56px 46px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--st-line)}
-.cv-year{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--st-mute)}
+.cv-year{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--st-mute)}
 .cv-role,.cv-show{color:var(--st-mute)}
-.st-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--st-line);padding-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--st-mute)}
+.st-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--st-line);padding-top:14px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--st-mute)}
 @container (max-width:879px){.st-shell{grid-template-columns:1fr}.st-card{transform:none}.st-work{grid-template-columns:1fr}.st-cv li{grid-template-columns:52px 1fr}.cv-role{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.st-title{animation:none}.st-plate img{transition:none}.st-work:hover .st-plate img{transform:none}}
 `

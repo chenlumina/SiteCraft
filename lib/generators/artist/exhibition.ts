@@ -205,7 +205,7 @@ export function renderExhibitionCSS(): string {
   return `body{margin:0;background:#eeeee9}
 .artist-exhibition,.artist-exhibition *{box-sizing:border-box}
 .artist-exhibition{--ex-ink:#191817;--ex-mute:#6a6660;--ex-line:rgba(25,24,23,.16);--ex-paper:#eeeee9;
-  background:var(--ex-paper);color:var(--ex-ink);font-family:Georgia,'Times New Roman',serif;
+  background:var(--ex-paper);color:var(--ex-ink);font-family:var(--font-body,Georgia,'Times New Roman',serif);
   min-height:100vh;display:flex;flex-direction:column}
 .artist-exhibition :where(a){color:inherit;text-decoration:none;transition:opacity .2s ease}
 .artist-exhibition :where(a:hover){opacity:.6}
@@ -214,17 +214,17 @@ export function renderExhibitionCSS(): string {
   padding:10px clamp(16px,4vw,48px);border-bottom:1px solid var(--ex-line);
   background:rgba(238,238,233,.9);backdrop-filter:blur(8px)}
 .ex-brand{display:inline-flex;align-items:center;min-height:24px;font-size:15px;letter-spacing:.02em}
-.ex-nav{display:flex;gap:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.ex-nav{display:flex;gap:18px;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .ex-nav a{display:inline-flex;align-items:center;min-height:24px;color:var(--ex-mute)}
 .ex-main{flex:1;width:100%;max-width:1360px;margin:0 auto;box-sizing:border-box;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) 40px}
 @keyframes ex-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .ex-intro{max-width:820px}
-.ex-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.18em;
+.ex-kicker{font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--ex-mute);margin:0 0 12px}
 .ex-title{margin:0;font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.01em;font-weight:400;
   animation:ex-in .8s cubic-bezier(.3,1.1,.64,1) both}
 .ex-lead{margin:18px 0 0;font-size:16px;line-height:1.9;color:var(--ex-mute);max-width:60ch}
-.ex-count{margin:14px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+.ex-count{margin:14px 0 0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;
   letter-spacing:.12em;color:var(--ex-mute)}
 .ex-wall-section{margin:clamp(24px,4vw,44px) 0 0}
 .ex-wall{display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;overscroll-behavior-x:contain;
@@ -237,7 +237,7 @@ export function renderExhibitionCSS(): string {
 .ex-piece:hover .ex-frame img{transform:scale(1.02)}
 .ex-blank{width:100%;height:100%;background:repeating-linear-gradient(45deg,rgba(25,24,23,.05) 0 8px,transparent 8px 16px)}
 .ex-piece figcaption{margin-top:12px}
-.ex-index{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ex-mute)}
+.ex-index{margin:0;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10.5px;letter-spacing:.14em;color:var(--ex-mute)}
 .ex-piece h3{margin:6px 0 0;font-size:19px;font-weight:400;line-height:1.35}
 .ex-meta{margin:6px 0 0;font-size:12.5px;color:var(--ex-mute);font-variant-numeric:tabular-nums}
 .ex-desc{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--ex-mute);max-width:42ch}
@@ -252,8 +252,8 @@ export function renderExhibitionCSS(): string {
 .ex-show{font-size:14.5px;line-height:1.6}
 .ex-divider{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;gap:6px;
   padding:0 clamp(12px,2vw,28px);border-left:1px solid var(--ex-line);align-self:stretch;scroll-snap-align:start}
-.ex-divider span{writing-mode:vertical-rl;font-family:Georgia,serif;font-size:17px;letter-spacing:.08em}
-.ex-divider em{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.1em;color:var(--ex-mute)}
+.ex-divider span{writing-mode:vertical-rl;font-family:var(--font-display,Georgia,serif);font-size:17px;letter-spacing:.08em}
+.ex-divider em{font-style:normal;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;letter-spacing:.1em;color:var(--ex-mute)}
 .ex-commissions{margin-top:clamp(36px,6vw,72px);border-top:1px solid var(--ex-line);padding-top:26px}
 .ex-cm-state{margin:0 0 14px;font-size:13.5px;color:var(--ex-mute)}
 .ex-cm-list{margin:0;display:grid;gap:10px}
@@ -270,7 +270,7 @@ export function renderExhibitionCSS(): string {
 .ex-contact a{display:inline-flex;align-items:center;min-height:24px;border-bottom:1px solid var(--ex-line)}
 .ex-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   padding:18px clamp(16px,4vw,48px);border-top:1px solid var(--ex-line);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;color:var(--ex-mute)}
+  font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10.5px;letter-spacing:.1em;color:var(--ex-mute)}
 @container (max-width:640px){
   .ex-list li{grid-template-columns:52px 1fr;gap:8px}
   .ex-role{grid-column:2;font-size:10.5px}

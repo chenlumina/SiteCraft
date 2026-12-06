@@ -10,20 +10,20 @@ import { safeImageSource } from './gallery'
 import { groupBySeries } from './series'
 
 export const ALBUM_CSS = `
-.artist-album{--al-bg:#f6f1e7;--al-fg:#2a2620;--al-muted:#6d675e;--al-line:rgba(42,38,32,.16);--al-tape:rgba(240,232,214,.78);min-height:100%;background:var(--al-bg);color:var(--al-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
+.artist-album{--al-bg:#f6f1e7;--al-fg:#2a2620;--al-muted:#6d675e;--al-line:rgba(42,38,32,.16);--al-tape:rgba(240,232,214,.78);min-height:100%;background:var(--al-bg);color:var(--al-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei","Droid Sans Fallback",sans-serif);container-type:inline-size}
 .artist-album *{box-sizing:border-box}
 .artist-album a{color:inherit;text-decoration:none}
 .artist-album a:focus-visible{outline:2px solid var(--al-accent);outline-offset:5px}
 /* 纸面细颗粒：比 Gallery 的底更暖，像相册内衬纸 */
 .artist-album{background-image:radial-gradient(rgba(42,38,32,.05) 1px,transparent 1.4px);background-size:22px 22px}
 .al-head{max-width:1180px;margin:auto;min-height:68px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--al-line)}
-.al-brand{font-family:Georgia,serif;font-weight:700;font-size:18px}
+.al-brand{font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:18px}
 .al-nav{display:flex;align-items:center;gap:20px;font-size:12px;color:var(--al-muted)}
 .al-nav a{min-height:32px;display:inline-flex;align-items:center;transition:color .2s}
 .al-nav a:hover{color:var(--al-fg)}
 .al-main{max-width:1180px;margin:auto;padding:44px 26px 64px}
 .al-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--al-muted)}
-.al-title{max-width:860px;margin:14px 0 0;font-family:Georgia,serif;font-size:clamp(36px,5.4cqw,68px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.al-title{max-width:860px;margin:14px 0 0;font-family:var(--font-display,Georgia,serif);font-size:clamp(36px,5.4cqw,68px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
 @keyframes al-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .al-title{animation:al-rise .7s cubic-bezier(.3,1.1,.64,1) both}
 /* 摊开的书脊：页面中缝的压痕 */
@@ -34,10 +34,10 @@ export const ALBUM_CSS = `
 .al-feature{background:#fff;border:1px solid rgba(42,38,32,.14);padding:14px 14px 12px;box-shadow:0 8px 22px rgba(42,38,32,.15);transform:rotate(-1.1deg)}
 .al-feature img{display:block;width:100%;height:auto;object-fit:contain;object-position:center 20%;background:#e8e2d4}
 .al-feature-cap{margin:12px 4px 2px;font-size:12px;line-height:1.75;color:var(--al-muted)}
-.al-feature-cap b{display:block;font-family:Georgia,serif;font-size:16px;font-weight:400;color:var(--al-fg);letter-spacing:.01em}
+.al-feature-cap b{display:block;font-family:var(--font-display,Georgia,serif);font-size:16px;font-weight:400;color:var(--al-fg);letter-spacing:.01em}
 /* 右页：扉页说明 + 胶带贴的小照片索引 */
 .al-flyleaf{padding-top:6px}
-.al-flyleaf h2{margin:0;font-family:Georgia,serif;font-size:24px;line-height:1.4;overflow-wrap:anywhere}
+.al-flyleaf h2{margin:0;font-family:var(--font-display,Georgia,serif);font-size:24px;line-height:1.4;overflow-wrap:anywhere}
 .al-flyleaf p{margin:14px 0 0;font-size:13px;line-height:2;color:var(--al-muted)}
 .al-flyleaf-meta{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--al-line);font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--al-muted);display:grid;gap:8px}
 .al-stick-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
@@ -50,7 +50,7 @@ export const ALBUM_CSS = `
 /* 系列章节：每个系列一页"册页对" */
 .al-chapters{margin-top:52px;display:grid;gap:56px}
 .al-chapter-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--al-line);padding-bottom:10px;margin-bottom:20px}
-.al-chapter-head h3{margin:0;font-family:Georgia,serif;font-size:21px;font-weight:400;letter-spacing:.02em}
+.al-chapter-head h3{margin:0;font-family:var(--font-display,Georgia,serif);font-size:21px;font-weight:400;letter-spacing:.02em}
 .al-chapter-head span{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--al-muted)}
 .al-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 26px}
 .al-photo{margin:0;min-width:0}
@@ -59,12 +59,12 @@ export const ALBUM_CSS = `
 .al-photo:hover .al-photo-frame{transform:rotate(0deg) translateY(-2px)}
 .al-photo-frame img{display:block;width:100%;height:auto;object-fit:contain;object-position:center 20%;background:#e8e2d4}
 .al-photo-cap{margin:10px 2px 0}
-.al-photo-cap b{display:block;font-family:Georgia,serif;font-size:16.5px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+.al-photo-cap b{display:block;font-family:var(--font-display,Georgia,serif);font-size:16.5px;font-weight:400;line-height:1.35;overflow-wrap:anywhere}
 .al-photo-cap p{margin:6px 0 0;font-size:12px;line-height:1.8;color:var(--al-muted)}
 .al-photo-cap .al-meta{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--al-muted)}
 /* 展览与关于：手写注记区 */
 .al-notes{margin-top:56px;border-top:1px solid var(--al-line);padding-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.al-notes h2{margin:0 0 16px;font-family:Georgia,serif;font-size:22px;font-weight:400}
+.al-notes h2{margin:0 0 16px;font-family:var(--font-display,Georgia,serif);font-size:22px;font-weight:400}
 .al-ex-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .al-ex-list li{display:grid;grid-template-columns:56px 44px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(42,38,32,.22)}
 .al-ex-year{font-variant-numeric:tabular-nums;color:var(--al-muted);font-size:12.5px}

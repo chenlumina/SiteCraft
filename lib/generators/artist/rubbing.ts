@@ -14,7 +14,7 @@ import { esc } from '../escape'
 import { safeImageSource } from './gallery'
 
 export const RUBBING_CSS = `
-.artist-rubbing{--rb-bg:#161311;--rb-fg:#ece4d2;--rb-muted:#9c917c;--rb-line:rgba(236,228,210,.16);--rb-strong:rgba(236,228,210,.3);--rb-cinnabar:#b3402e;--rb-cinnabar-ink:#e2705a;min-height:100%;background:var(--rb-bg);color:var(--rb-fg);font-family:"Songti SC","STSong","SimSun",Georgia,serif;container-type:inline-size}
+.artist-rubbing{--rb-bg:#161311;--rb-fg:#ece4d2;--rb-muted:#9c917c;--rb-line:rgba(236,228,210,.16);--rb-strong:rgba(236,228,210,.3);--rb-cinnabar:#b3402e;--rb-cinnabar-ink:#e2705a;min-height:100%;background:var(--rb-bg);color:var(--rb-fg);font-family:var(--font-body,"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif);container-type:inline-size}
 .artist-rubbing *{box-sizing:border-box}
 .artist-rubbing a{color:inherit;text-decoration:none}
 /* 卷首标题入场：此前本版式没有任何关键帧，标题「有动画」这条一直是红的 */

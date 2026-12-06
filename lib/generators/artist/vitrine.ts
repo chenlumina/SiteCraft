@@ -9,13 +9,13 @@ import { safeImageSource } from './gallery'
 import { groupBySeries } from './series'
 
 export const VITRINE_CSS = `
-.artist-vitrine{--vt-bg:#faf6ef;--vt-fg:#20242c;--vt-muted:#6b7078;--vt-line:rgba(32,36,44,.15);--vt-glass:rgba(255,255,255,.5);min-height:100%;background:var(--vt-bg);color:var(--vt-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif);container-type:inline-size}
+.artist-vitrine{--vt-bg:#faf6ef;--vt-fg:#20242c;--vt-muted:#6b7078;--vt-line:rgba(32,36,44,.15);--vt-glass:rgba(255,255,255,.5);min-height:100%;background:var(--vt-bg);color:var(--vt-fg);font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Micro Hei","Microsoft YaHei","Droid Sans Fallback",sans-serif);container-type:inline-size}
 .artist-vitrine *{box-sizing:border-box}
 .artist-vitrine a{color:inherit;text-decoration:none}
 .artist-vitrine a:focus-visible{outline:2px solid var(--vt-accent);outline-offset:5px}
 /* 招牌灯箱 */
 .vt-signboard{background:var(--vt-accent);color:#fff;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.vt-signboard .vt-name{font-family:Georgia,serif;font-size:clamp(26px,3.4cqw,40px);font-weight:700;letter-spacing:.01em}
+.vt-signboard .vt-name{font-family:var(--font-display,Georgia,serif);font-size:clamp(26px,3.4cqw,40px);font-weight:700;letter-spacing:.01em}
 .vt-signboard .vt-title-tag{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 .vt-head{max-width:1200px;margin:auto;min-height:60px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .vt-nav{display:flex;align-items:center;gap:20px;font-size:12px;color:var(--vt-muted)}
@@ -25,7 +25,7 @@ export const VITRINE_CSS = `
 .vt-main{max-width:1200px;margin:auto;padding:44px 28px 72px}
 .vt-kicker{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--vt-muted)}
 .vt-intro{margin:36px 0 0;display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:start}
-.vt-intro h1{margin:12px 0 0;font-family:Georgia,serif;font-size:clamp(34px,4.8cqw,58px);line-height:1.14;overflow-wrap:anywhere}
+.vt-intro h1{margin:12px 0 0;font-family:var(--font-display,Georgia,serif);font-size:clamp(34px,4.8cqw,58px);line-height:1.14;overflow-wrap:anywhere}
 @keyframes vt-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .vt-intro h1{animation:vt-rise .7s cubic-bezier(.3,1.1,.64,1) both}
 .vt-intro p{margin:16px 0 0;font-size:13.5px;line-height:1.95;color:var(--vt-muted);max-width:56ch}
@@ -38,7 +38,7 @@ export const VITRINE_CSS = `
 /* 搁板：每个系列一层货架 */
 .vt-shelves{margin-top:52px;display:grid;gap:44px}
 .vt-shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:0}
-.vt-shelf-head h3{margin:0;font-family:Georgia,serif;font-size:20px;font-weight:400}
+.vt-shelf-head h3{margin:0;font-family:var(--font-display,Georgia,serif);font-size:20px;font-weight:400}
 .vt-shelf-head span{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--vt-muted)}
 .vt-shelf-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;padding:18px 0 0}
 /* 搁板厚板：货架底部横板 */
@@ -47,11 +47,11 @@ export const VITRINE_CSS = `
 .vt-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;background:#eae4d8;box-shadow:0 6px 16px rgba(32,36,44,.16);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
 .vt-item:hover img{transform:translateY(-4px)}
 .vt-tag{position:absolute;top:10px;right:-6px;background:#fffdf6;border:1px solid var(--vt-line);padding:3px 9px;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.1em;color:var(--vt-muted);transform:rotate(2deg);box-shadow:0 3px 8px rgba(32,36,44,.12)}
-.vt-item b{display:block;margin-top:12px;font-family:Georgia,serif;font-size:15.5px;font-weight:400;overflow-wrap:anywhere}
+.vt-item b{display:block;margin-top:12px;font-family:var(--font-display,Georgia,serif);font-size:15.5px;font-weight:400;overflow-wrap:anywhere}
 .vt-item p{margin:6px 0 0;font-size:11.5px;line-height:1.75;color:var(--vt-muted)}
 /* 价签注记区 */
 .vt-notes{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:34px;border-top:1px solid var(--vt-line);padding-top:34px}
-.vt-notes h2{margin:0 0 16px;font-family:Georgia,serif;font-size:21px;font-weight:400}
+.vt-notes h2{margin:0 0 16px;font-family:var(--font-display,Georgia,serif);font-size:21px;font-weight:400}
 .vt-ex-list{list-style:none;margin:0;padding:0}
 .vt-ex-list li{display:grid;grid-template-columns:52px 46px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed rgba(32,36,44,.22)}
 .vt-ex-year{font-variant-numeric:tabular-nums;color:var(--vt-muted);font-size:12.5px}
@@ -133,7 +133,7 @@ export function renderVitrineBody(data: ArtistSiteData): string {
       ? (() => {
           const cover = vtCover(featured)
           return cover
-            ? `<div style="margin-top:36px"><img src="${cover}" alt="${esc(featured.title)}" style="display:block;width:100%;height:auto;object-fit:contain;box-shadow:0 14px 34px rgba(32,36,44,.2)"><p style="margin:14px 0 0;font-size:12.5px;color:var(--vt-muted)"><b style="font-family:Georgia,serif;font-size:18px;color:var(--vt-fg)">${esc(featured.title)}</b> · ${esc(featured.medium)}${featured.dimensions ? ` · ${esc(featured.dimensions)}` : ''}</p></div>`
+            ? `<div style="margin-top:36px"><img src="${cover}" alt="${esc(featured.title)}" style="display:block;width:100%;height:auto;object-fit:contain;box-shadow:0 14px 34px rgba(32,36,44,.2)"><p style="margin:14px 0 0;font-size:12.5px;color:var(--vt-muted)"><b style="font-family:var(--font-display,Georgia,serif);font-size:18px;color:var(--vt-fg)">${esc(featured.title)}</b> · ${esc(featured.medium)}${featured.dimensions ? ` · ${esc(featured.dimensions)}` : ''}</p></div>`
             : ''
         })()
       : ''
